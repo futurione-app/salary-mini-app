@@ -1,5 +1,5 @@
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import json, os, sys, subprocess
 html=Path(__file__).resolve().parents[1].joinpath('dist/index.html').read_text()
 # Route to a synthetic HTTPS origin, so the real Web Crypto API and storage are available without network access.
@@ -34,9 +34,9 @@ with sync_playwright() as pw:
     encrypted=subprocess.check_output(['node','--input-type=module','-e',"import {encryptBackup} from './src/infrastructure/crypto.js'; import {readFileSync} from 'node:fs'; console.log(await encryptBackup(JSON.parse(readFileSync(0,'utf8')),process.argv[1]));",password],input=state.encode(),cwd=Path(__file__).resolve().parents[1]);assert json.loads(encrypted)['format']=='futurione-encrypted-backup';assert b'2026-12-03' not in encrypted
     p.locator('[data-percent="30"]').click();old=p.evaluate("localStorage.getItem('salary-mini-v1-local')")
     def upload(data):p.locator('#file').set_input_files({'name':'test.json','mimeType':'application/json','buffer':data})
-    upload(encrypted);p.locator('#cryptoPassword').fill('Wrong password');p.locator('#cryptoSubmit').click();p.wait_for_function("document.getElementById('cryptoError').textContent.includes('Неверный пароль')");assert p.evaluate("localStorage.getItem('salary-mini-v1-local')")==old
-    p.locator('#cryptoPassword').fill(password);p.locator('#cryptoSubmit').click();p.wait_for_function("!document.getElementById('cryptoDialog').open");p.wait_for_function("JSON.parse(localStorage.getItem('salary-mini-v1-local')).bonuses['2026-12']!==30");assert '6 009' in p.locator('#grand').text_content()
-    original=p.evaluate("localStorage.getItem('salary-mini-v1-local')");bad=json.loads(original);first=bad['records']['2026-12-03'];bad['records']['2026-12-03#99']=first;upload(json.dumps(bad).encode());p.wait_for_function("document.getElementById('toast').textContent.includes('Пересечение')");assert p.evaluate("localStorage.getItem('salary-mini-v1-local')")==original
+    upload(encrypted);p.locator('#cryptoPassword').fill('Wrong password');p.locator('#cryptoSubmit').click();expect(p.locator('#cryptoError')).to_contain_text('Неверный пароль', timeout=15000);assert p.evaluate("localStorage.getItem('salary-mini-v1-local')")==old
+    p.locator('#cryptoPassword').fill(password);p.locator('#cryptoSubmit').click();expect(p.locator('#cryptoDialog')).to_be_hidden(timeout=15000);expect(p.locator('#toast')).to_contain_text('Резервная копия восстановлена', timeout=15000);assert json.loads(p.evaluate("localStorage.getItem('salary-mini-v1-local')"))['bonuses'].get('2026-12')!=30;assert '6 009' in p.locator('#grand').text_content()
+    original=p.evaluate("localStorage.getItem('salary-mini-v1-local')");bad=json.loads(original);first=bad['records']['2026-12-03'];bad['records']['2026-12-03#99']=first;upload(json.dumps(bad).encode());expect(p.locator('#toast')).to_contain_text('Пересечение', timeout=15000);assert p.evaluate("localStorage.getItem('salary-mini-v1-local')")==original
     assert not errors,errors
     print('UI: import, CSP inline injection rejection, legacy encrypted restore, wrong password, valid restore, overlapping backup rejection passed')
     browser.close()
