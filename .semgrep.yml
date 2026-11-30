@@ -1,0 +1,38 @@
+rules:
+  - id: futurione-no-dynamic-code
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dynamic code execution is not allowed in this app.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: document.write(...)
+      - pattern: document.writeln(...)
+  - id: futurione-no-network-api
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: This local-first app must not send data to a network service.
+    pattern-either:
+      - pattern: fetch(...)
+      - pattern: new XMLHttpRequest(...)
+      - pattern: new WebSocket(...)
+      - pattern: new EventSource(...)
+      - pattern: navigator.sendBeacon(...)
+  - id: futurione-input-to-html
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: User-provided content must be rendered as text, not markup.
+    pattern-sources:
+      - pattern: JSON.parse(...)
+      - pattern: $E.target.value
+      - pattern: $E.target.files
+      - pattern: $E.text()
+    pattern-sinks:
+      - patterns:
+          - pattern: $EL.innerHTML = $VALUE
+          - focus-metavariable: $VALUE
+      - patterns:
+          - pattern: $EL.outerHTML = $VALUE
+          - focus-metavariable: $VALUE
+      - pattern: $EL.insertAdjacentHTML(...)

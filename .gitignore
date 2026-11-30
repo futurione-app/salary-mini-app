@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+salary-backup-*.json
+salary-protected-*.json
+salary-original-*.json
+salary-*.csv
+__pycache__/
