@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="ru" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08080c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bN4yON+nJpZfkV5dRTCmvGlywXO3PA2eBx6oxwtFHUE=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; font-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>FUTURIONE · Моя зарплата</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--surface:#fff;--ink:#17191e;--muted:#555e6d;--line:#dce1e8;--accent:#345cda;--accentSoft:#eaf0fd;--hero:#6d38d0;--hero2:#2f65eb;--heroInk:#fff;--warm:#a65b2a;--warmBg:#f9eee2;--danger:#a63737;--shadow:0 6px 24px #25315912;--nav:#ffffffed;--r:23px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--app-height:100dvh;--sheet-gap:10px}
+:root[data-theme=neon]{color-scheme:dark;--bg:#101012;--surface:#1c1c20;--ink:#f7f7f8;--muted:#a9a9b2;--line:#303037;--accent:#63d5ee;--accentSoft:#183445;--hero:#6d38d0;--hero2:#2f65eb;--warm:#f0bb85;--warmBg:#473624;--danger:#f0a2a2;--shadow:none;--nav:#222226f5}
+*{box-sizing:border-box}html,body{min-height:100%;height:100%}html{background:var(--bg)}body{margin:0;min-height:var(--app-height);background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overscroll-behavior-y:none}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:not(:focus-visible),textarea:focus:not(:focus-visible){outline:none}button:disabled{opacity:.45;cursor:default}button{border:0;background:none}a{color:var(--accent)}.wrap{max-width:560px;margin:0 auto;padding:16px 18px 118px;padding-top:max(16px,var(--safe-top))}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;background:var(--accentSoft);color:var(--accent);border-radius:15px;display:grid;place-items:center}.logo svg{width:24px;height:24px}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:-.7px;line-height:1.15}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:16px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.iconbtn{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:var(--surface);line-height:0;overflow:hidden}.iconbtn svg,.nav svg,.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.monthlabel{text-align:center}.monthlabel strong{font-size:17px;text-transform:capitalize}.monthlabel small{display:block;color:var(--muted);font-size:11px}.hero{position:relative;overflow:hidden;padding:22px;border-radius:28px;background:linear-gradient(135deg,var(--hero),var(--hero2));color:var(--heroInk);box-shadow:0 10px 24px #24367525}.hero:after{content:"";position:absolute;right:-60px;top:-89px;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08;pointer-events:none}.hero .eyebrow{font-size:12px;color:#e7eaff;letter-spacing:.3px}.amount{font-size:clamp(35px,8vw,48px);font-weight:750;line-height:1.2;letter-spacing:-1.6px;margin:7px 0 5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hero p{color:#e7eaff;font-size:12px}.herofoot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:19px;padding-top:15px;border-top:1px solid #ffffff25}.herofoot span{display:block;font-size:12px;color:#e7eaff}.herofoot strong{font-size:18px;font-weight:650;letter-spacing:-.4px;overflow-wrap:anywhere}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 0 11px;gap:8px}.sectionhead small{font-size:12px;color:var(--muted)}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}.payrow{display:flex;align-items:center;gap:12px;padding:4px 0}.payrow+.payrow{border-top:1px solid var(--line);margin-top:13px;padding-top:16px}.datebox{display:grid;place-items:center;min-width:52px;height:56px;background:var(--accentSoft);color:var(--accent);border-radius:15px;line-height:1.1;padding:6px}.datebox strong{font-size:22px;letter-spacing:-.5px}.datebox span{font-size:11px}.paytext{flex:1;min-width:0}.paytext strong{font-size:14px;display:block}.paytext small{color:var(--muted);font-size:11px;display:block;margin-top:3px}.payamount{font-size:17px;font-weight:750;white-space:nowrap;letter-spacing:-.5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 9px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}.stat .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:4px}.stat:nth-child(2) .dot{background:#7c94b0}.stat:nth-child(3) .dot{background:#cd995a}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;letter-spacing:-.5px;margin-top:6px}.stat em{font-size:11px;font-style:normal;color:var(--muted)}.lineitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.lineitem:last-child{border:0;padding-bottom:0}.lineitem:first-child{padding-top:0}.lineitem span{color:var(--muted);font-size:13px}.lineitem strong{font-weight:650;font-size:14px;text-align:right}.lineitem.total{margin-top:5px;border-top:1px solid var(--line);border-bottom:0;padding-top:13px}.lineitem.total span{color:var(--ink);font-weight:650}.lineitem.total strong{font-size:17px}.btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:15px;font-weight:650;padding:12px 16px}.primary{background:var(--accent);color:var(--surface)}.secondary{background:var(--accentSoft);color:var(--accent)}.outline{border:1px solid var(--line);background:var(--surface)}.wide{width:100%}.add{margin-top:17px}.textbtn{color:var(--accent);font-weight:650;font-size:13px;padding:5px 0}.note{font-size:12px;color:var(--muted);margin:10px 2px 0}.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);border-top:1px solid var(--line);backdrop-filter:blur(15px);padding:7px 12px max(9px,var(--safe-bottom))}.navinner{max-width:540px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}.nav button{display:flex;align-items:center;flex-direction:column;gap:4px;padding:6px 2px;border-radius:13px;color:var(--muted);font-size:11px}.nav button[aria-current=page]{color:var(--accent);font-weight:700}.nav button[aria-current=page] .navicon{background:var(--accentSoft)}.navicon{display:grid;place-items:center;width:48px;height:30px;border-radius:12px}.hidden,[hidden]{display:none!important}.calendar{padding:12px}.weekdays,.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekdays{text-align:center;color:var(--muted);font-size:11px;margin:4px 0 8px}.day{position:relative;min-height:53px;padding:5px 1px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;border:1px solid transparent;line-height:1.1}.day small{font-size:10px;color:var(--muted);font-weight:500;max-width:100%;overflow:hidden}.day.weekend{color:#547896;background:#7796ae13}.day.holiday{color:var(--warm);background:var(--warmBg)}.day.filled{background:var(--accentSoft);color:var(--accent);font-weight:700}.day.filled.holiday{background:var(--warmBg);color:var(--warm)}.day.today{border-color:var(--accent)}.day.selected{box-shadow:inset 0 0 0 2px var(--accent)}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:13px}.legend i{width:8px;height:8px;border-radius:3px;background:var(--accentSoft);display:inline-block;margin-right:4px;border:1px solid var(--accent)}.legend .week i{background:#7796ae20;border-color:#7896ac}.legend .hol i{background:var(--warmBg);border-color:#c99562}.shiftrow{width:100%;display:flex;align-items:center;text-align:left;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.shiftrow:last-child{border-bottom:0}.shiftrow:first-child{padding-top:0}.shiftrow:last-child{padding-bottom:0}.shiftrow .datebox{min-width:43px;height:46px;border-radius:12px}.shiftrow .datebox strong{font-size:19px}.shiftrow .datebox span{font-size:10px}.shiftrow .details{flex:1;min-width:0}.shiftrow .details strong{display:block;font-size:14px}.shiftrow .details small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.shiftrow .right{text-align:right;font-size:14px;font-weight:650}.shiftrow .right small{display:block;font-size:10px;color:var(--muted);font-weight:400}.empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:13px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}.bonusvalue{font-size:32px;font-weight:750;color:var(--accent);letter-spacing:-1px}.rangehead{display:flex;align-items:center;justify-content:space-between;gap:12px}.rangehead small{color:var(--muted);font-size:12px;display:block}input[type=range]{width:100%;accent-color:var(--accent);margin:12px 0 4px;cursor:pointer}.rangeticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.presetrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.preset{border-radius:11px;padding:8px;border:1px solid var(--line);font-size:13px;color:var(--muted)}.preset.active{background:var(--accentSoft);color:var(--accent);border-color:var(--accent);font-weight:700}.settingbuttons{display:grid;gap:9px}.settingbuttons .btn{justify-content:flex-start}.toast{position:fixed;z-index:50;bottom:calc(90px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:12px 17px;border-radius:13px;font-size:13px;max-width:90%;width:max-content;text-align:center;box-shadow:var(--shadow)}dialog{position:fixed;left:50%;bottom:0;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:25px 25px 0 0;background:var(--surface);color:var(--ink);padding:0;width:min(100%,560px);max-width:100%;max-height:calc(var(--app-height) - var(--sheet-gap));margin:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -10px 60px #0003}dialog::backdrop{background:#19142380}.sheet{padding:18px 20px calc(22px + var(--safe-bottom))}.handle{width:35px;height:4px;background:var(--line);border-radius:10px;margin:0 auto 15px}.sheethead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.sheethead h2{font-size:22px}.field{display:block;margin:12px 0}.field label,.fieldlabel{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;min-height:45px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--bg);font-size:16px}.fieldgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.fieldgrid .field{margin:0 0 10px}.hourchips{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}.hourchips button{font-size:12px;background:var(--accentSoft);color:var(--accent);border-radius:9px;padding:6px 11px}.typehint{font-size:11px;color:var(--muted);margin-top:4px}.countergrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.counter{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px}.counter label{font-size:12px;font-weight:650;display:block}.counter small{font-size:11px;color:var(--muted)}.stepper{display:flex;align-items:center;gap:3px;margin-top:8px}.stepper button{width:30px;height:32px;border-radius:9px;background:var(--accentSoft);color:var(--accent);font-size:20px;flex-shrink:0}.stepper input{min-width:0;width:100%;text-align:center;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:650;padding:5px 0;appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{appearance:none}.preview{background:var(--accentSoft);color:var(--accent);padding:12px 14px;border-radius:13px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.preview strong{font-size:18px}.error{font-size:12px;color:var(--danger);min-height:0;margin:6px 0}.delete{color:var(--danger);font-size:13px;width:100%;padding:12px}.warning{background:var(--warmBg);color:var(--warm);border-radius:12px;padding:11px;font-size:12px;margin:10px 0}.fileinput{display:none}.splitnote{font-size:11px;color:var(--muted);margin-top:10px}.smalltitle{margin:16px 0 9px;font-size:14px;font-weight:700}.sumbars{height:6px;border-radius:10px;display:flex;overflow:hidden;background:var(--line);margin:14px 0 4px}.sumbars span:first-child{background:var(--accent)}.sumbars span:last-child{background:#d4a36a}.barlabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23555e6d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7 5 6 5-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}textarea{font:inherit}input[type='date']{min-width:0}dialog[open]{display:block}.counter input,.stepper input{text-align:center}.sheet .sub{line-height:1.35}.tg-fullscreen .wrap{padding-top:max(12px,var(--safe-top))}.tg-fullscreen .top{margin-bottom:16px}.tg-fullscreen dialog{max-height:calc(var(--app-height) - 4px)}@media(min-width:650px){.wrap{padding-top:24px}.nav{left:50%;right:auto;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0}dialog{border-radius:25px;margin:0 auto;bottom:12px;max-height:calc(var(--app-height) - 24px);border-bottom:1px solid var(--line)}}@media(max-width:520px){.fieldgrid,.countergrid,.stats,.premium-meta{grid-template-columns:1fr 1fr}.countergrid{gap:10px}.monthly-controls{grid-template-columns:1fr}}@media(max-width:420px){.fieldgrid{grid-template-columns:1fr}.sheethead h2{font-size:20px}.monthbar{gap:8px}.monthlabel strong{font-size:15px}.herofoot,.premium-meta{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.rangehead,.premium-top{align-items:flex-start;flex-direction:column}.countergrid{grid-template-columns:1fr}.wrap{padding-left:14px;padding-right:14px}}@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.payamount{font-size:15px}.payrow{gap:8px}.day{min-height:47px}.sheet{padding:14px}.counter{padding:7px}}
+.import-text{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px;font:inherit;line-height:1.55}.import-error{white-space:pre-wrap;color:var(--danger);font-size:13px}.import-preview{max-height:230px;overflow:auto}.import-preview .lineitem{padding:9px 0}.import-button{margin-top:8px}.import-summary{background:var(--accentSoft);border-radius:16px;padding:12px;margin:12px 0;color:var(--ink)}
+
+/* Telegram fullscreen: reserve the native controls and system safe areas. */
+:root{--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+.wrap{padding-top:calc(16px + var(--safe-top));padding-bottom:calc(100px + var(--safe-bottom));padding-left:max(14px,calc(14px + var(--safe-left)));padding-right:max(14px,calc(14px + var(--safe-right)))}
+.tg-fullscreen .wrap{padding-top:calc(var(--safe-top) + 12px)}
+.top,.brand,.sheethead{min-width:0}.brand{flex:1}.brand>div{min-width:0}.top{gap:12px}.logo{flex-shrink:0}.iconbtn{flex-shrink:0}.top h1{overflow-wrap:anywhere}
+.nav{padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right));padding-bottom:calc(9px + var(--safe-bottom))}
+dialog,.tg-fullscreen dialog{inset:auto 0 0;transform:none;margin:0 auto;max-height:calc(var(--app-height) - var(--safe-top) - 12px);overscroll-behavior:contain}
+.sheet{padding-left:calc(16px + var(--safe-left));padding-right:calc(16px + var(--safe-right));padding-bottom:calc(24px + var(--safe-bottom))}
+.sheethead>div{min-width:0}.fieldgrid>.field,.countergrid>.counter{min-width:0}.field input,.field select{min-width:0;max-width:100%}.field select{padding-right:34px}.countergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stepper input{min-width:0;max-width:100%}
+.herofoot{grid-template-columns:repeat(2,minmax(0,1fr))}.herofoot>div{min-width:0}
+@media(max-width:350px){.herofoot,.countergrid{grid-template-columns:1fr}}
+@media(min-width:650px){dialog,.tg-fullscreen dialog{bottom:12px;max-height:calc(var(--app-height) - var(--safe-top) - 24px)}}
+
+
+.monthly-card{margin-top:12px}.monthly-entry{padding:14px 0;border-bottom:1px solid var(--line);min-width:0}.monthly-entry:first-child{padding-top:0}.monthly-entry:last-child{border-bottom:0}.monthly-entry-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.monthly-entry-head>div{min-width:0}.monthly-entry-head strong{display:block;font-size:16px;line-height:1.2}.monthly-rate{color:var(--muted);font-size:12px;margin-top:4px}.monthly-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:var(--accentSoft);color:var(--accent);font-size:12px;font-weight:650;white-space:nowrap}.monthly-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}.monthly-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:10px;margin-top:12px;align-items:stretch}.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--accentSoft);border:1px solid var(--line)}.mode-btn{min-height:46px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--muted);background:transparent;transition:.2s}.mode-btn.active{background:var(--surface);color:var(--accent);box-shadow:0 2px 8px #00000010}.monthly-inputwrap{display:block;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:8px 12px}.monthly-inputwrap span{display:block;font-size:11px;font-weight:650;color:var(--muted);margin-bottom:3px}.monthly-inputwrap input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:22px;font-weight:700;padding:0}.monthly-inputwrap.is-disabled{opacity:.6}.monthly-source{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.35}.monthly-card summary{cursor:pointer;font-weight:750;list-style-position:inside;font-size:16px}.monthly-card form{margin-top:16px}.monthly-card .btn{margin-top:12px}.monthly-card .note{margin-bottom:10px}.monthly-card .error{margin:8px 0}.monthly-card .note:empty{display:none}.premium-card{overflow:hidden}.premium-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.premium-top h3{font-size:17px}.premium-help{margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--accentSoft);color:var(--accent);font-size:12px;line-height:1.45}.premium-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.premium-meta>div{padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.premium-meta span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.premium-meta strong{display:block;font-size:18px;letter-spacing:-.4px}
+.discrepancy{margin-top:10px;padding:12px;border:1px solid var(--warm);border-radius:13px;background:var(--warmBg);color:var(--ink);font-size:13px;overflow-wrap:anywhere}.discrepancy strong{display:block;color:var(--warm);margin-bottom:5px}.discrepancy p{margin:5px 0}.discrepancy-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.discrepancy-actions button{margin:0!important;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:13px}.discrepancy-actions button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accentSoft);color:var(--accent)}.discrepancy-status{font-weight:600;margin-top:8px;color:var(--accent)}#monthlyConflictSummary{text-align:left;width:100%;margin-top:10px;cursor:pointer}#monthlyConflictSummary strong{font-size:14px}#monthlyDetails{scroll-margin-top:calc(var(--safe-top,0px) + 24px)}
+/* Quantity fields: no browser spinner and no redundant zero. */
+.monthly-inputwrap input[type=number],.stepper input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.monthly-inputwrap input::-webkit-inner-spin-button,.monthly-inputwrap input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.monthly-inputwrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accentSoft)}
+@media(max-width:520px){.monthly-controls{grid-template-columns:minmax(0,1fr)}.mode-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-btn{min-width:0;padding:10px 6px}}
+
+/* Stable dialog shell: only the central form scrolls. */
+html.modal-open{overflow:hidden;overscroll-behavior:none}
+body.modal-open{position:fixed;top:var(--locked-scroll,0px);left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
+dialog[open],.tg-fullscreen dialog[open]{position:fixed;inset:auto;top:calc(var(--safe-top) + 8px);left:0;right:0;bottom:auto;margin:0 auto;transform:none;width:min(100%,560px);height:calc(var(--dialog-height,var(--app-height)) - var(--safe-top) - 8px);max-height:none;min-height:0;overflow:hidden;border-radius:22px 22px 0 0;display:block;overscroll-behavior:none;box-shadow:0 -8px 36px #0002}
+dialog[open]>.sheet{display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;padding:0;overflow:hidden}
+.sheet-header{flex:none;padding:14px calc(16px + var(--safe-right)) 12px calc(16px + var(--safe-left));background:var(--surface);border-bottom:1px solid var(--line);min-width:0}
+.sheet-header .sheethead{margin:0;align-items:center;gap:12px}.sheet-header .sheethead h2{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.sheet-header .handle{display:none}
+.sheet-body{flex:1 1 0;min-height:0;min-width:0;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px calc(16px + var(--safe-right)) 16px calc(16px + var(--safe-left));scroll-padding:12px}
+.sheet-body>*{max-width:100%;min-width:0}.sheet-body input,.sheet-body select,.sheet-body textarea{min-width:0;max-width:100%;font-size:16px}.sheet-body input[type=date]{display:block;width:100%;-webkit-appearance:none;appearance:none}.sheet-body input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}.sheet-body .stepper{grid-template-columns:32px minmax(0,1fr) 32px}.sheet-body .stepper button{min-width:0}.sheet-body .counter{min-width:0}.sheet-body .import-preview{max-height:none;overflow:visible}
+.sheet-footer{flex:none;min-width:0;padding:10px calc(16px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(16px + var(--safe-left));border-top:1px solid var(--line);background:var(--surface)}
+.sheet-footer .preview{margin:0 0 9px;padding:10px 12px;gap:8px}.sheet-footer .preview span{min-width:0;line-height:1.25;font-size:12px}.sheet-footer .preview strong{white-space:nowrap;font-size:17px}.sheet-footer .error:empty{display:none}.sheet-footer .error{margin:0 0 8px}.sheet-footer .delete{margin:5px 0 0;padding:7px;min-height:32px}.sheet-footer .btn{min-height:44px}.sheet-footer .import-button{margin-top:0}
+.sheet-footer:has(#importSave[hidden]){display:none}
+@media(min-width:650px){dialog[open],.tg-fullscreen dialog[open]{top:max(calc(var(--safe-top) + 8px),calc((var(--dialog-height,var(--app-height)) - 760px)/2));height:min(760px,calc(var(--dialog-height,var(--app-height)) - var(--safe-top) - 24px));border-radius:24px;border-bottom:1px solid var(--line)}}
+@media(max-height:460px){.sheet-header{padding-top:7px;padding-bottom:7px}.sheet-footer{padding-top:6px;padding-bottom:calc(6px + var(--safe-bottom))}.sheet-footer .preview{padding:5px 9px;margin-bottom:5px}.sheet-footer .delete{min-height:25px;padding:3px}.sheet-header .sub{display:none}}
+
+.night-notice{display:flex;align-items:flex-start;gap:14px;background:var(--accentSoft);color:var(--accent);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}.night-notice svg{width:26px;height:26px;flex:none;margin-top:3px}.night-notice small,.night-notice strong{display:block}.night-notice strong{font-size:30px;line-height:1.3;letter-spacing:-.7px}.night-notice p{font-size:13px;margin-top:5px}.night-stat{display:flex;align-items:center;gap:12px;margin-top:10px}.night-symbol{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--accentSoft);color:var(--accent);border-radius:13px}.night-symbol svg{width:22px;height:22px}.night-stat>div:nth-child(2){flex:1;min-width:0}.night-stat small{color:var(--muted);font-size:12px}.night-stat>strong{font-size:17px;text-align:right}.day.night,.day.filled.night{background:#e5e5f6;color:#4f4b89;font-weight:700}.legend .night-legend i{background:#e5e5f6;border-color:#7771b6}:root[data-theme=neon] .day.night{background:#343052;color:#d4cbff}.type-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}.type-chip{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:72px;padding:13px 14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);text-align:left;transition:.18s}.type-chip strong{display:block;font-size:15px;line-height:1.2}.type-chip small{display:block;font-size:11px;line-height:1.3;color:var(--muted)}.type-chip.active{background:var(--accentSoft);color:var(--accent);border-color:var(--accent)}.type-chip.active small{color:inherit;opacity:.85}.type-chip:active{transform:scale(.99)}
+
+/* Shift picker: full-width options on mobile, no native menu overflow. */
+#editor .fieldgrid{grid-template-columns:minmax(0,1fr)}
+.type-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.type-chip{min-height:60px;padding:10px 12px;overflow-wrap:anywhere;position:relative}
+.type-chip strong{font-size:14px}.type-chip small{font-size:12px}
+.type-chip[data-value=auto]{grid-column:1/-1}
+.type-chip.active{box-shadow:inset 0 0 0 1px var(--accent)}
+.type-chip.active:after{content:'✓';position:absolute;right:9px;top:7px;font-size:13px;font-weight:700}
+.type-chip strong{padding-right:12px}
+@media(max-width:350px){.type-chip{padding:9px;min-height:64px}.type-chip strong{font-size:13px}}
+.compact-dialog dialog[open]>.sheet{display:block;overflow-y:auto;overscroll-behavior:contain}.compact-dialog .sheet-body{overflow:visible}.compact-dialog .sheet-header,.compact-dialog .sheet-footer{position:static}.compact-dialog .sheet-footer{padding-bottom:calc(10px + var(--safe-bottom))}
+.monthly-inputwrap input{min-width:0}.monthly-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}.payamount,.night-stat>strong,.sheet-footer .preview strong{white-space:normal;overflow-wrap:anywhere;min-width:0}.payamount{max-width:48%;text-align:right}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-width:0}.stat strong{overflow-wrap:anywhere}.stat small{overflow-wrap:anywhere}.monthly-entry-head>div{max-width:100%}.import-error{overflow-wrap:anywhere}.lineitem>*{min-width:0;overflow-wrap:anywhere}.nav button{min-width:0}.nav{max-width:100%}
+@media(max-width:350px){.stat{padding:9px 5px}.stat strong{font-size:17px}.stats{gap:4px}.payamount{font-size:14px}.sheet-footer .preview strong{font-size:15px}}
+.day-shift-list{display:grid;gap:8px}.day-shift-list .shiftrow{padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.day-shift-list .shiftrow .right{flex:none}.day-shift-list .details{overflow-wrap:anywhere}.day.multiple small{font-weight:700;color:inherit}.day.multiple{box-shadow:inset 0 0 0 1px var(--accent)}.day-shift-list .shiftrow .details strong{font-size:14px}.day-shift-list .shiftrow .right{max-width:45%;overflow-wrap:anywhere}.day-shift-list .shiftrow .details small{line-height:1.35}.day-shift-summary{margin:0 0 12px;color:var(--muted);font-size:13px}
+/* FUTURIONE / Base. Presentation only; payroll and data schema unchanged. */
+:root{
+ color-scheme:light;--bg:#eff1ee;--surface:#ffffff;--ink:#1c1a20;--muted:#615e68;--line:#dce1dc;--accent:#321967;--accentSoft:#e3ddf1;--primaryBg:#a481ef;--primaryInk:#1b132b;--hero:#242227;--hero2:#302e35;--heroInk:#f5f7f2;--heroMuted:#c2bfc9;--heroAccent:#b69af3;--warm:#89511e;--warmBg:#f9eddd;--danger:#a63737;--shadow:none;--nav:#ffffff;--r:20px;--nightBg:#eeebfa;--nightInk:#51448d;--weekBg:#e8edf3;--weekInk:#405c7a;--inputBg:#f4f6f3;--track:#dce1dc;--paySecond:#95a6b9;
+}
+:root[data-theme=neon]{
+ color-scheme:dark;--bg:#131215;--surface:#1e1d21;--ink:#f2f4ef;--muted:#aca9b3;--line:#37353c;--accent:#a583ed;--accentSoft:#2c243d;--primaryBg:#a583ed;--primaryInk:#150e23;--hero:#26242a;--hero2:#302c38;--heroInk:#f5f7f2;--heroMuted:#b9b5c2;--heroAccent:#b89bf5;--warm:#f1be83;--warmBg:#3b3024;--danger:#ffaaa4;--shadow:none;--nav:#1a191d;--nightBg:#312c46;--nightInk:#cfc4fa;--weekBg:#28333f;--weekInk:#bdd0e6;--inputBg:#17161a;--track:#37353c;--paySecond:#879bb1;
+}
+body{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.08px}
+.wrap{max-width:560px;padding-top:calc(18px + var(--safe-top));padding-bottom:calc(96px + var(--safe-bottom))}
+.tg-fullscreen .wrap{padding-top:calc(14px + var(--safe-top))}
+.top{margin-bottom:18px}.brand{gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--primaryBg);color:var(--primaryInk)}
+.logo svg{width:23px;height:23px}.brand h1{font-size:21px;font-weight:750;letter-spacing:-.65px}.brand .sub{font-size:10px;font-weight:750;letter-spacing:1.75px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.iconbtn{background:var(--surface);border-color:var(--line);border-radius:14px;width:44px;height:44px}.iconbtn svg{width:21px;height:21px}.iconbtn:active{background:var(--accentSoft)}
+.monthbar{border:1px solid var(--line);border-radius:17px;background:var(--surface);padding:4px;margin-bottom:14px;gap:8px}.monthbar .iconbtn{background:transparent;border-color:transparent;border-radius:12px}.monthbar .iconbtn:active{background:var(--accentSoft)}.monthlabel{min-width:0}.monthlabel strong{font-size:16px;letter-spacing:-.3px}.monthlabel small{font-size:11px}
+.hero{padding:21px 20px 19px;border-radius:25px;border:1px solid #484352;background:linear-gradient(125deg,var(--hero),var(--hero2));box-shadow:none}.hero:after{width:176px;height:176px;right:-87px;top:-76px;border-color:#b89bf519;box-shadow:0 0 0 20px #b89bf508,0 0 0 40px #b89bf505}.hero>*{position:relative;z-index:1}.hero .eyebrow{font-size:12px;color:var(--heroMuted);font-weight:550;letter-spacing:.2px}.amount{color:var(--heroAccent);font-size:clamp(34px,10.5vw,49px);font-weight:760;letter-spacing:-1.9px;line-height:1.1;margin:11px 0 9px}.hero p,.herofoot span{color:var(--heroMuted)}.herofoot{margin-top:19px;padding-top:15px;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));border-color:#ffffff20}.herofoot>div+div{padding-left:14px;border-left:1px solid #ffffff20}.herofoot strong{display:block;font-size:19px;margin-top:3px;color:var(--heroInk)}
+.card{border-radius:var(--r);padding:16px;box-shadow:none}.sectionhead{margin:23px 0 10px;align-items:baseline}.sectionhead h2{font-size:18px;font-weight:730;letter-spacing:-.4px}.sectionhead small{font-size:11px}.sectionhead .textbtn{min-height:32px}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.action-grid>.btn{min-width:0;margin:0;gap:6px;line-height:1.25}.action-grid>.primary{grid-column:1/-1}.action-grid>.outline{flex-direction:column;padding:11px 6px;min-height:65px;font-size:12px}.action-grid>.outline svg{color:var(--accent);width:20px;height:20px;flex:none}
+.btn{border-radius:14px;font-weight:700;min-height:48px;line-height:1.3}.primary{background:var(--primaryBg);color:var(--primaryInk)}.outline{background:var(--surface);border-color:var(--line)}.btn:active,.preset:active,.mode-btn:active{filter:brightness(.93)}.btn svg{flex-shrink:0}.textbtn{font-weight:700}.datebox{border-radius:13px;background:var(--accentSoft);color:var(--accent);min-width:48px;height:53px}.payrow{gap:11px}.payrow+.payrow{margin-top:13px;padding-top:14px}.payrow+.payrow .datebox{background:var(--weekBg);color:var(--weekInk)}.paytext strong{font-size:14px}.paytext small{font-size:11px}.payamount{font-size:18px;font-weight:740}.sumbars{height:7px;margin-top:16px;background:var(--track)}.sumbars span:first-child{background:var(--accent)}.sumbars span:last-child{background:var(--paySecond)}
+.stats{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:12px 9px;border-radius:16px}.stat strong{font-size:23px;font-weight:730;line-height:1.2}.stat small,.stat em{font-size:11px}.stat:nth-child(2) .dot{background:var(--weekInk)}.stat:nth-child(3) .dot{background:var(--warm)}.night-symbol,.night-notice{background:var(--nightBg);color:var(--nightInk)}
+.lineitem{padding:11px 0;gap:12px}.lineitem span{font-size:13px}.lineitem strong{font-size:14px}.lineitem.total strong{color:var(--accent);font-size:19px}.lineitem.total span{font-size:14px}
+.calendar{padding:12px}.weekdays{font-size:11px;font-weight:650}.day{min-height:49px;border-radius:10px;background:var(--inputBg);font-size:14px}.day.weekend{background:var(--weekBg);color:var(--weekInk)}.day.holiday,.day.filled.holiday{background:var(--warmBg);color:var(--warm)}.day.filled{background:var(--accentSoft);color:var(--accent)}.day.filled small{color:inherit}.day.night,.day.filled.night,:root[data-theme=neon] .day.night{background:var(--nightBg);color:var(--nightInk)}.day.today{border:1px solid var(--accent)}.day.multiple{box-shadow:inset 0 0 0 1px var(--accent)}.legend{font-size:11px;gap:8px}.legend .week i{background:var(--weekBg);border-color:var(--weekInk)}.legend .hol i{background:var(--warmBg);border-color:var(--warm)}.legend .night-legend i{background:var(--nightBg);border-color:var(--nightInk)}
+.shiftrow{gap:10px}.shiftrow .datebox{background:var(--inputBg);color:var(--ink)}.shiftrow .details strong{font-weight:650}.shiftrow .right{font-weight:730}.day-shift-list .shiftrow{background:var(--inputBg);border-radius:15px}
+.nav{background:var(--nav);backdrop-filter:none;padding-top:7px;padding-bottom:calc(8px + var(--safe-bottom));border-color:var(--line)}.navinner{gap:6px}.nav button{font-size:11px;font-weight:550;gap:4px;min-height:52px;padding:4px 2px}.navicon{height:29px;width:46px;border-radius:10px}.nav button[aria-current=page]{font-weight:750;color:var(--accent)}.nav button[aria-current=page] .navicon{background:var(--accentSoft)}
+.sheet-header,.sheet-footer{background:var(--surface);border-color:var(--line)}.sheet-body{background:var(--bg)}.sheet-header .sheethead h2{font-weight:730}.sheet-footer .preview{border:1px solid var(--line);background:var(--accentSoft);color:var(--accent);border-radius:12px}.sheet-footer .preview strong{font-weight:750}.sheet-footer .delete{min-height:36px}.sheet-footer .btn{min-height:46px}
+dialog::backdrop{background:#0009}.field label,.fieldlabel{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.import-text{background:var(--inputBg);border-color:var(--line);border-radius:13px}.field input{min-height:46px}.import-text{font-size:16px}.type-picker{gap:8px}.type-chip{min-height:59px;background:var(--surface);border-radius:14px;padding:10px 12px;transition:none}.type-chip.active{background:var(--accentSoft);border-color:var(--accent);box-shadow:none}.type-chip strong{font-weight:700}.type-chip small{color:var(--muted)}.type-chip.active small{color:inherit}.type-chip[data-value=night]:not(.active){color:var(--nightInk)}.type-chip[data-value^=holiday]:not(.active){color:var(--warm)}.hourchips{gap:7px}.hourchips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:36px;padding:6px 12px;border-radius:10px}.counter{background:var(--surface);border-radius:15px;padding:11px}.stepper button{width:34px;height:36px;border-radius:10px}.stepper input{font-size:18px}.smalltitle{font-size:15px}.night-notice{border-radius:16px}.night-notice p{color:inherit}
+.monthly-card summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;min-height:28px}.monthly-card summary::-webkit-details-marker{display:none}.monthly-card summary:after{content:'';border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);width:8px;height:8px;transform:rotate(45deg);margin:0 4px 4px 0;flex:none}.monthly-card[open] summary:after{transform:rotate(225deg);margin-top:6px}.monthly-entry{padding:15px 0}.monthly-entry-head strong{font-size:15px}.monthly-badge{border-radius:10px;font-size:11px;padding:6px 8px;background:var(--inputBg);color:var(--muted);border:1px solid var(--line)}.mode-toggle{background:var(--inputBg);border-radius:13px;padding:4px;gap:4px}.mode-btn{font-size:13px;min-height:42px;border-radius:10px}.mode-btn.active{background:var(--accentSoft);color:var(--accent);box-shadow:none}.monthly-inputwrap{background:var(--inputBg);border-radius:13px}.monthly-inputwrap input{font-size:22px}.monthly-inputwrap.is-disabled{opacity:1}.monthly-inputwrap.is-disabled input{color:var(--muted)}
+.premium-top{flex-direction:row;align-items:center;justify-content:space-between}.premium-top small{font-size:12px;color:var(--muted)}.bonusvalue{font-size:34px;flex:none}.presetrow{gap:8px}.preset{min-height:42px;border-radius:12px;font-weight:650}.preset.active{border-color:var(--accent);background:var(--accentSoft)}.premium-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.premium-meta>div{background:var(--inputBg);border-radius:14px;min-width:0;padding:12px}.premium-meta strong{overflow-wrap:anywhere;font-size:18px}.premium-meta>div:last-child strong{color:var(--accent)}.settingbuttons .btn{font-size:14px;justify-content:flex-start;text-align:left}.note{line-height:1.5}.discrepancy-actions .btn{background:var(--surface)}.discrepancy-actions button[aria-pressed=true]{background:var(--accentSoft)}
+#theme svg .sun-icon{display:none}:root[data-theme=neon] #theme svg .sun-icon{display:block}:root[data-theme=neon] #theme svg .moon-icon{display:none}
+@media(max-width:350px){.hero{padding:18px 15px}.herofoot strong{font-size:16px}.herofoot>div+div{padding-left:9px}.herofoot{gap:9px}.stat{padding:10px 5px}.stat strong{font-size:18px}.stat small{font-size:10px}.payamount{font-size:15px}.payrow{gap:8px}.card{padding:13px}.calendar{padding:9px}.day{min-height:44px}.type-chip{padding:9px;min-height:60px}.premium-meta strong{font-size:15px}.premium-top h3{font-size:15px}.bonusvalue{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+/* FUTURIONE Base / high-contrast fintech refinement */
+:root{--hero:#6d38d0;--hero2:#2f65eb;--heroInk:#ffffff;--heroMuted:#ebe7ff;--heroAccent:#ffffff;--blue:#245de3;--blueInk:#fff;--primaryBg:#345cda;--primaryInk:#ffffff;--r:24px}
+:root[data-theme=neon]{--bg:#101012;--surface:#1c1c20;--ink:#f7f7f8;--muted:#a9a9b2;--line:#303037;--accent:#63d5ee;--accentSoft:#183445;--primaryBg:#345cda;--primaryInk:#ffffff;--hero:#6d38d0;--hero2:#2f65eb;--heroInk:#ffffff;--heroMuted:#ebe7ff;--heroAccent:#ffffff;--blue:#2f65eb;--blueInk:#fff;--nav:#222226;--inputBg:#151518;--track:#35353c;--weekBg:#202e4c;--weekInk:#b5c9ff;--paySecond:#63d5ee;--warmBg:#3b2b20;--nightBg:#302a49}
+body{font-size:15px;letter-spacing:-.15px}.wrap{padding-left:16px;padding-right:16px;padding-bottom:calc(120px + var(--safe-bottom))}.top{margin-bottom:10px}.brand{gap:10px}.logo{width:42px;height:42px;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--line)}.brand h1{font-size:19px;letter-spacing:-.65px}.brand .sub{font-size:10px;letter-spacing:1.55px;margin-top:3px}.iconbtn{border-radius:50%}#theme{background:var(--surface)}
+.monthbar{border:0;background:transparent;padding:0;gap:6px;margin-bottom:12px}.monthbar .iconbtn{width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:50%}.monthlabel strong{font-size:16px}.monthlabel small{font-size:11px}
+.hero{isolation:isolate;border:0;border-radius:28px;padding:21px 19px 17px;background:linear-gradient(120deg,var(--hero),var(--hero2));color:var(--heroInk);min-height:180px}.hero:after{width:170px;height:170px;right:-54px;top:-47px;border:20px solid #7f5dff12;box-shadow:0 0 0 15px #5d8bff10,0 0 0 35px #63d5ee0d;z-index:0}.hero:before{content:'';position:absolute;right:9px;bottom:-75px;width:160px;height:160px;border-radius:50%;border:20px solid #7f5dff10;box-shadow:0 0 0 13px #63d5ee0d;pointer-events:none;z-index:0}.hero .eyebrow{font-size:13px;font-weight:650;color:var(--heroMuted);letter-spacing:0}.hero-brand{position:absolute!important;right:19px;top:21px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--heroMuted)}.hero .eyebrow{padding-right:91px}.amount{font-size:clamp(35px,10.6vw,50px);font-weight:780;letter-spacing:-2px;line-height:1.06;margin:9px 0 5px;color:var(--heroInk)}.hero p{font-size:12px;color:var(--heroMuted);font-weight:550}.herofoot{margin-top:15px;padding-top:12px;gap:12px;border-color:#d8e0ff2e}.herofoot>div+div{padding-left:12px;border-color:#d8e0ff2e}.herofoot span{font-size:11px;font-weight:600;color:var(--heroMuted)}.herofoot strong{font-size:19px;color:var(--heroInk);margin-top:2px}
+.action-grid{gap:8px;margin-top:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.action-grid>.btn{border-radius:999px;min-height:48px;line-height:1.2;font-size:13px;padding:9px 8px;flex-direction:row;gap:6px}.action-grid>.primary{grid-column:auto;background:var(--blue);color:var(--blueInk)}.action-grid>.outline{min-height:48px}.action-grid>.outline svg{color:var(--ink);width:18px;height:18px}.action-grid>#openMonthly{grid-column:1/-1;background:transparent;border:0;color:var(--accent);min-height:44px;font-size:12px;justify-content:center;padding:6px}.action-grid>#openMonthly svg{color:var(--accent);width:17px;height:17px}
+.card{border-radius:var(--r);border-color:var(--line);padding:15px}.sectionhead{margin:19px 0 9px}.sectionhead h2{font-size:19px;letter-spacing:-.55px}.sectionhead small{font-size:11px}.sectionhead .textbtn{min-height:38px}#overview .sectionhead:first-of-type{margin-top:10px}.pay-card{padding:9px 12px 13px}.payrow{padding:8px 0;gap:10px}.payrow+.payrow{margin-top:3px;padding-top:11px}.datebox{border-radius:50%;min-width:49px;height:49px}.datebox strong{font-size:19px}.datebox span{font-size:10px}.paytext strong{font-size:14px}.paytext small{font-size:11px}.payamount{font-size:18px}.sumbars{height:8px;margin-top:11px;gap:3px}.sumbars span{border-radius:10px}.stats{gap:8px}.stat{border-radius:19px;padding:12px 9px}.stat strong{font-size:24px}.stat small,.stat em{font-size:11px}.lineitem{padding:12px 0}.lineitem strong{font-weight:700}
+.nav{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 24px),520px);bottom:calc(8px + var(--safe-bottom));border:1px solid var(--line);border-radius:30px;background:var(--nav);padding:4px 8px;box-shadow:0 8px 25px #0003}.navinner{gap:4px}.nav button{min-height:57px;gap:2px;font-size:10px;padding:3px 1px}.navicon{width:38px;height:38px;border-radius:50%}.nav button[aria-current=page] .navicon{background:var(--primaryBg);color:var(--primaryInk)}.nav button[aria-current=page]{color:var(--ink)}.nav svg{width:19px;height:19px}
+.btn{border-radius:18px}.calendar{padding:12px}.day{border-radius:13px;min-height:49px}.day.filled:not(.holiday):not(.night){background:var(--primaryBg);color:var(--primaryInk)}.day.filled:not(.holiday):not(.night) small{color:inherit}.day.today{border-color:var(--accent)}.day.multiple{box-shadow:inset 0 0 0 1px var(--accent)}.type-chip{border-radius:17px}.type-chip.active{background:var(--accentSoft);color:var(--accent)}.premium-meta>div{border-radius:18px}.preset{border-radius:99px}.sheet-footer .btn{border-radius:999px}.sheet-header .iconbtn{border-radius:50%}.counter{border-radius:18px}.field input,.import-text{border-radius:16px}
+@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.hero{padding:17px 14px 15px}.hero-brand{right:14px;top:17px;font-size:9px}.hero .eyebrow{font-size:12px;padding-right:76px}.herofoot strong{font-size:16px}.action-grid>.btn{font-size:12px;padding:8px 6px}.action-grid>.btn svg{width:17px;height:17px}.payamount{font-size:15px}.paytext small{font-size:10px}.stat strong{font-size:19px}.stat small,.stat em{font-size:10px}.calendar{padding:9px}.day{min-height:44px}.nav{width:calc(100% - 16px)}}
+
+
+/* FUTURIONE / Light: neutral canvas, restrained secondary colors. */
+:root[data-theme=light]{
+ --bg:#f4f5f7;--surface:#ffffff;--ink:#17191e;--muted:#555e6d;--line:#dce1e8;
+ --accent:#345cda;--accentSoft:#eaf0fd;--inputBg:#f1f3f6;--nav:#ffffff;
+ --track:#e7eaf0;--paySecond:#5379dd;--weekBg:#eaf0fd;--weekInk:#3456a3;
+ --nightBg:#f0edfc;--nightInk:#514394;--warmBg:#fff1df;--warm:#895019;
+ --danger:#a52735;--blue:#2459da;--hero:#6d38d0;--hero2:#2f65eb;
+}
+:root[data-theme=light] .card,:root[data-theme=light] .stat{box-shadow:0 2px 6px #20293906,0 8px 20px #20293904}
+:root[data-theme=light] .hero{box-shadow:0 8px 22px #394fc92a}
+:root[data-theme=light] .hero:before,:root[data-theme=light] .hero:after{opacity:.65}
+:root[data-theme=light] .nav{box-shadow:0 5px 22px #20293918,0 1px 5px #2029390a}
+:root[data-theme=light] .action-grid>#openMonthly{color:var(--weekInk)}
+:root[data-theme=light] .day.filled:not(.holiday):not(.night){background:var(--accentSoft);color:var(--accent);border-color:#cddafc}
+:root[data-theme=light] .day.filled.weekend:not(.holiday):not(.night){background:var(--weekBg);color:var(--weekInk);border-color:#cddbf8}
+:root[data-theme=light] .day.today{border-color:var(--accent)}
+:root[data-theme=light] .day.multiple{box-shadow:inset 0 0 0 1px currentColor}
+:root[data-theme=light] .type-chip.active{background:var(--accentSoft);color:var(--accent);border-color:var(--accent)}
+:root[data-theme=light] .field input,:root[data-theme=light] .field select,:root[data-theme=light] .import-text{background:var(--surface);border-color:#c9d0dc}
+:root[data-theme=light] .mode-toggle{background:var(--inputBg)}
+:root[data-theme=light] .premium-meta>div{background:var(--inputBg)}
+:root[data-theme=light] .sheet-footer .preview{border-color:#cddafc}
+:root[data-theme=light] dialog::backdrop{background:#161c3066}
+:root[data-theme=light] .sumbars span:first-child{background:#345cda}
+:root[data-theme=light] .legend i{border-color:#4e78ea}
+:root[data-theme=light] .legend .week i{border-color:var(--weekInk)}
+:root[data-theme=light] .legend .hol i{border-color:var(--warm)}
+:root[data-theme=light] .legend .night-legend i{border-color:var(--nightInk)}
+
+/* Keep landscape and fullscreen controls clear of the device insets. */
+.nav{width:min(calc(100% - 24px - var(--safe-left) - var(--safe-right)),520px);left:calc(50% + (var(--safe-left) - var(--safe-right))/2)}
+@media(max-width:350px){.wrap{padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right))}.nav{width:calc(100% - 16px - var(--safe-left) - var(--safe-right))}}
+
+/* FUTURIONE Motion: short, interruptible visual feedback; no JS or layout delays. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion-ease: cubic-bezier(.22,1,.36,1); }
+  @keyframes ft-section-in { from { opacity:.76; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  @keyframes ft-sheet-in { from { opacity:.72; } to { opacity:1; } }
+  @keyframes ft-backdrop-in { from { opacity:0; } to { opacity:1; } }
+  @keyframes ft-toast-in { from { opacity:0; transform:translate(-50%,5px); } to { opacity:1; transform:translateX(-50%); } }
+  .wrap > section:not([hidden]) { animation:ft-section-in 350ms var(--motion-ease); }
+  dialog[open] { animation:ft-sheet-in 350ms var(--motion-ease); }
+  dialog[open]::backdrop { animation:ft-backdrop-in 350ms ease-out; }
+  .toast:not([hidden]) { animation:ft-toast-in 180ms var(--motion-ease); }
+  .btn,.iconbtn,.day,.type-chip,.preset,.mode-btn,.hourchips button,.stepper button,.shiftrow,.textbtn {
+    transition:transform 120ms var(--motion-ease),background-color 140ms ease-out,border-color 140ms ease-out,color 140ms ease-out;
+  }
+  .btn:not(:disabled):active,.iconbtn:not(:disabled):active,.day:not(:disabled):active,.type-chip:not(:disabled):active,.preset:not(:disabled):active,.mode-btn:not(:disabled):active,.hourchips button:not(:disabled):active,.stepper button:not(:disabled):active { transform:scale(.97); }
+  .shiftrow:not(:disabled):active,.textbtn:not(:disabled):active { transform:scale(.99); }
+  .nav button { transition:color 140ms ease-out; }
+  .navicon { transition:background-color 150ms ease-out,color 150ms ease-out,transform 120ms var(--motion-ease); }
+  .nav button:not(:disabled):active .navicon { transform:scale(.91); }
+  .monthly-card summary:after { transition:transform 150ms var(--motion-ease); }
+  .sumbars span { transition:width 350ms var(--motion-ease); }
+  .field input,.field select,.import-text,.monthly-inputwrap { transition:border-color 140ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,.iconbtn:active,.day:active,.type-chip:active,.preset:active,.mode-btn:active,.hourchips button:active,.stepper button:active,.shiftrow:active,.textbtn:active,.nav button:active .navicon { transform:none!important; }
+}
+/* FUTURIONE Type: native UI fonts, clear weights and readable financial figures. */
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:15px;line-height:1.45;letter-spacing:0;
+  font-kerning:normal;
+}
+button,input,select,textarea{letter-spacing:inherit}
+.brand h1{font-size:20px;font-weight:650;line-height:1.2;letter-spacing:-.55px}
+.brand .sub{font-weight:600;letter-spacing:1.45px}
+.monthlabel strong{font-weight:600;letter-spacing:-.25px}
+.monthlabel small{font-size:12px;line-height:1.3}
+.hero .eyebrow{font-weight:500;letter-spacing:0}
+.hero-brand{font-weight:700;letter-spacing:1.1px}
+.amount{font-size:clamp(35px,10.6vw,50px);font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.hero p{font-weight:500;line-height:1.4}
+.herofoot span{font-size:12px;font-weight:500}
+.herofoot strong{font-weight:650;letter-spacing:-.45px;line-height:1.25}
+.sectionhead h2{font-weight:650;letter-spacing:-.45px;line-height:1.25}
+.sectionhead small{font-size:12px;line-height:1.3}
+.btn,.textbtn{font-weight:600}
+.action-grid>.btn{font-weight:600;letter-spacing:-.12px}
+.paytext strong,.shiftrow .details strong{font-weight:600;line-height:1.3}
+.paytext small,.shiftrow .details small{font-size:12px;line-height:1.35}
+.payamount,.shiftrow .right,.lineitem strong,.premium-meta strong,.sheet-footer .preview strong,.night-stat>strong{font-weight:650;letter-spacing:-.35px}
+.datebox strong{font-weight:650;letter-spacing:-.5px}
+.stat strong{font-weight:650;letter-spacing:-.5px}
+.stat small,.stat em{font-size:11px;line-height:1.35}
+.lineitem span{font-size:14px;line-height:1.4}
+.nav button{font-size:11px;font-weight:500;line-height:1.2}
+.nav button[aria-current=page]{font-weight:650}
+.weekdays{font-size:12px;font-weight:550}
+.day.filled,.day.night,.day.filled.night{font-weight:650}
+.day small{font-weight:500}
+.sheet-header .sheethead h2,.monthly-card summary{font-weight:650;letter-spacing:-.4px}
+.field label,.fieldlabel,.counter label{font-weight:600}
+.type-chip strong,.mode-btn,.preset,.preset.active{font-weight:600}
+.bonusvalue,.night-notice strong{font-weight:700;letter-spacing:-.035em}
+.note,.premium-help,.monthly-source{line-height:1.5}
+.amount,.herofoot strong,.payamount,.datebox strong,.stat strong,.lineitem strong,.shiftrow .right,.day,.bonusvalue,.premium-meta strong,.sheet-footer .preview strong,.night-notice strong,.stepper input,.monthly-inputwrap input,.barlabels,#hoursTotal,#nightTotal{font-variant-numeric:tabular-nums lining-nums}
+@media(max-width:350px){
+ .brand h1{font-size:19px}.herofoot span,.sectionhead small,.monthlabel small{font-size:11px}
+ .paytext small,.stat small,.stat em{font-size:10px}.shiftrow .details small{font-size:11px}
+ .lineitem span{font-size:13px}.nav button{font-size:10px}.weekdays{font-size:11px}
+}
+
+
+/* FUTURIONE Fluid — motion is visual only, never delays calculation or persistence. */
+.navinner{position:relative;isolation:isolate;--fluid-nav-index:0}
+.navinner[data-active=shifts]{--fluid-nav-index:1}
+.navinner[data-active=settings]{--fluid-nav-index:2}
+.navinner::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:3px;width:38px;height:38px;border-radius:50%;background:var(--primaryBg);left:calc((100% - 8px)/6 - 19px + var(--fluid-nav-index)*((100% - 8px)/3 + 4px))}
+.nav button[aria-current=page] .navicon{background:transparent}
+.nav button{position:relative}
+@supports (backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px)){
+ :root[data-theme=neon] .nav{background:rgba(28,28,32,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ :root[data-theme=light] .nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+.toast[data-feedback=success]::before{content:"✓";display:inline-block;margin-right:8px;font-weight:700}
+.toast[data-feedback=warning]::before{content:"!";display:inline-block;margin-right:8px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+ .navinner::before{transition:left 350ms var(--motion-ease),background-color 350ms ease}
+ @keyframes fluid-sheet-in{from{opacity:.55;transform:translateY(20px)}to{opacity:1;transform:none}}
+ dialog[open]{animation:fluid-sheet-in 350ms var(--motion-ease)}
+ /* Modern browsers can retain a closing dialog in the top layer without delaying close(). */
+ @supports (transition-behavior:allow-discrete) and (overlay:auto){
+  dialog{opacity:0;transform:translateY(14px);transition:opacity 280ms ease,transform 280ms var(--motion-ease),display 280ms allow-discrete,overlay 280ms allow-discrete}
+  dialog[open]{opacity:1;transform:none;animation:none;transition-duration:350ms}
+  dialog:not([open]){pointer-events:none}
+  dialog::backdrop{opacity:0;transition:opacity 280ms ease,display 280ms allow-discrete,overlay 280ms allow-discrete}
+  dialog[open]::backdrop{opacity:1;animation:none;transition-duration:350ms}
+  dialog:not([open])::backdrop{pointer-events:none}
+  @starting-style{dialog[open]{opacity:.55;transform:translateY(20px)}dialog[open]::backdrop{opacity:0}}
+ }
+ @keyframes fluid-row-in{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}
+ #shiftList .fluid-new-row{animation:fluid-row-in 350ms var(--motion-ease)}
+ .fluid-theme,.fluid-theme body,.fluid-theme .card,.fluid-theme .hero,.fluid-theme .nav,.fluid-theme .monthbar,.fluid-theme .iconbtn,.fluid-theme .day,.fluid-theme .btn,.fluid-theme .navicon,.fluid-theme .stat,.fluid-theme .datebox,.fluid-theme .type-chip,.fluid-theme .field input,.fluid-theme .premium-meta>div{transition:background-color 350ms ease,color 350ms ease,border-color 350ms ease,box-shadow 350ms ease}
+ .fluid-theme .navinner::before{transition:left 350ms var(--motion-ease),background-color 350ms ease}
+ .toast:not([hidden]){animation:ft-toast-in 250ms var(--motion-ease)}
+}
+
+
+/* FUTURIONE Neon: shared design, no external assets. */
+:root[data-theme=neon]{color-scheme:dark;--bg:#08080c;--surface:#191920;--ink:#f7f6ff;--muted:#b3b4c6;--line:#343345;--accent:#b9a6ff;--accentSoft:#30254e;--primaryBg:#b9a6ff;--primaryInk:#1b1038;--hero:#3525a0;--hero2:#244acb;--heroInk:#ffffff;--heroMuted:#efebff;--heroAccent:#ffffff;--blue:#345cda;--blueInk:#ffffff;--nav:#191920;--inputBg:#12121b;--track:#343345;--weekBg:#182d4e;--weekInk:#b1ccff;--paySecond:#63d5ee;--warmBg:#3b2b26;--warm:#f1be83;--nightBg:#30264b;--nightInk:#d8c6ff;--danger:#ffadb5;--shadow:none}
+:root[data-theme=neon] .hero{background:radial-gradient(ellipse at 86% 12%,#9f68f947 0%,transparent 59%),linear-gradient(125deg,#3525a0 0%,#6330ba 49%,#244acb 100%);box-shadow:0 6px 24px #6330ba24}
+:root[data-theme=neon] .hero:after{border-color:#ffffff12;box-shadow:0 0 0 15px #ffffff09,0 0 0 35px #ffffff06}
+:root[data-theme=neon] .hero:before{border-color:#ffffff0d;box-shadow:0 0 0 13px #ffffff06}
+:root[data-theme=neon] .herofoot,:root[data-theme=neon] .herofoot>div+div{border-color:#ffffff30}
+:root[data-theme=neon] .day.filled.weekend:not(.holiday):not(.night){background:var(--weekBg);color:var(--weekInk);border-color:#526f9b}
+:root[data-theme=neon] .day.night,:root[data-theme=neon] .day.filled.night{background:var(--nightBg);color:var(--nightInk)}
+:root[data-theme=neon] .day.multiple{box-shadow:inset 0 0 0 1px currentColor}
+:root[data-theme=neon] dialog::backdrop{background:#05030eb8}
+@supports (backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px)){:root[data-theme=neon] .nav{background:rgba(25,25,32,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-option{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:9px 5px 10px;border:1px solid var(--line);border-radius:16px;background:var(--inputBg);color:var(--ink);font-size:12px;font-weight:600;position:relative}
+.theme-option[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.theme-option[aria-pressed=true]::after{content:'✓';position:absolute;right:9px;top:7px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--primaryBg);color:var(--primaryInk);font-size:11px}
+.theme-swatch{display:block;width:100%;height:44px;border-radius:10px;padding:8px;background:#101012;border:1px solid #47474f}
+.theme-swatch::before{content:'';display:block;width:100%;height:15px;border-radius:5px;background:linear-gradient(90deg,#6d38d0,#2f65eb)}
+.theme-swatch::after{content:'';display:block;margin-top:5px;width:62%;height:5px;border-radius:4px;background:#777780}
+.theme-option[data-select-theme=light] .theme-swatch{background:#f4f5f7;border-color:#dce1e8}
+.theme-option[data-select-theme=neon] .theme-swatch{background:#08080c}
+.theme-option[data-select-theme=neon] .theme-swatch::before{background:linear-gradient(125deg,#3525a0,#6330ba,#244acb)}
+@media(prefers-reduced-motion:no-preference){.theme-option{transition:background-color 350ms ease,color 350ms ease,border-color 350ms ease,box-shadow 350ms ease,transform 120ms ease}.theme-option:active{transform:scale(.97)}}
+
+
+/* FUTURIONE Neon Light / Dark unified palette. */
+:root[data-theme=light]{color-scheme:light;--bg:#f5f5fa;--surface:#ffffff;--ink:#181824;--muted:#646478;--line:#e3e2ed;--accent:#6330ba;--accentSoft:#f0e9fc;--primaryBg:#6330ba;--primaryInk:#ffffff;--hero:#3525a0;--hero2:#244acb;--heroInk:#ffffff;--heroMuted:#efebff;--heroAccent:#ffffff;--blue:#345cda;--blueInk:#ffffff;--nav:#ffffff;--inputBg:#f1f0f7;--track:#e5e3ee;--weekBg:#eaf0fd;--weekInk:#3456a3;--paySecond:#345cda;--nightBg:#e9e3f7;--nightInk:#514394;--warmBg:#fff1df;--warm:#895019;--danger:#a52735}
+:root[data-theme=light] .hero,:root[data-theme=neon] .hero{background:radial-gradient(ellipse at 86% 12%,#9f68f947 0%,transparent 59%),linear-gradient(125deg,#3525a0 0%,#6330ba 49%,#244acb 100%);box-shadow:0 6px 24px #6330ba24}
+:root[data-theme=light] .hero:after,:root[data-theme=neon] .hero:after{opacity:1;border-color:#ffffff12;box-shadow:0 0 0 15px #ffffff09,0 0 0 35px #ffffff06}
+:root[data-theme=light] .hero:before,:root[data-theme=neon] .hero:before{opacity:1;border-color:#ffffff0d;box-shadow:0 0 0 13px #ffffff06}
+:root[data-theme=light] .herofoot,:root[data-theme=light] .herofoot>div+div{border-color:#ffffff30}
+:root[data-theme=light] .action-grid>#openMonthly{color:var(--accent)}
+:root[data-theme=light] .day.filled:not(.holiday):not(.night){background:var(--accentSoft);color:var(--accent);border-color:#dfd3f7}
+:root[data-theme=light] .day.filled.weekend:not(.holiday):not(.night){background:var(--weekBg);color:var(--weekInk);border-color:#cddbf8}
+:root[data-theme=light] .sheet-footer .preview{border-color:#dfd3f7}
+:root[data-theme=light] .sumbars span:first-child{background:#6330ba}
+:root[data-theme=light] .legend i{border-color:var(--accent)}
+:root[data-theme=light] .legend .week i{border-color:var(--weekInk)}
+:root[data-theme=light] .legend .hol i{border-color:var(--warm)}
+:root[data-theme=light] .legend .night-legend i{border-color:var(--nightInk)}
+.theme-swatch::before,.theme-option[data-select-theme=neon] .theme-swatch::before{background:linear-gradient(125deg,#3525a0,#6330ba,#244acb)}
+.theme-option[data-select-theme=light] .theme-swatch{background:#f5f5fa;border-color:#e3e2ed}
+
+
+/* Centered salary with natural digit proportions and responsive sizing. */
+.brand #greeting{font-size:12px;letter-spacing:0;font-weight:450;text-transform:none}
+.hero{padding-top:23px}
+.hero .eyebrow{padding-right:0;text-align:center;margin:0 auto;font-size:13px;font-weight:500}
+.hero .amount{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif;font-size:clamp(38px,16.7vw,78px);font-size:min(clamp(38px,16.7vw,78px),calc((min(100vw,560px) - 78px) / var(--amount-units,4.4)));font-weight:650;letter-spacing:-.045em;line-height:1.08;display:flex;align-items:baseline;justify-content:center;gap:.09em;min-height:1.08em;width:100%;margin:7px auto 5px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums;overflow:visible}
+.hero .amount .amt-num{display:block;flex:none;line-height:1.08;white-space:pre}
+.hero .amount .amt-cur{display:block;flex:none;font-size:.44em;letter-spacing:-.025em;font-weight:600;opacity:.94}
+.hero p{text-align:center}
+.herofoot{margin-top:17px}
+
+/* Approved reference: clean gradient, natural digits and a spacious centered balance. */
+:root[data-theme=neon] .hero,:root[data-theme=light] .hero{
+ background:linear-gradient(90deg,#462ab8,#2e54d9);padding:23px 19px 11px;min-height:222px;
+}
+:root[data-theme=neon] .hero::before,:root[data-theme=neon] .hero::after,
+:root[data-theme=light] .hero::before,:root[data-theme=light] .hero::after{display:none}
+.hero .eyebrow{font-size:11px;line-height:15px;letter-spacing:.01em;font-weight:500;color:#fff}
+.hero .amount{font-size:clamp(43px,16.4vw,78px);font-size:min(clamp(43px,16.4vw,78px),calc((min(100vw,560px) - 78px) / var(--amount-units,4.4)));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;font-weight:700;letter-spacing:.015em;line-height:1;min-height:1em;margin:17px auto 11px;gap:.12em}
+.hero .amount .amt-num{line-height:1}
+.hero .amount .amt-cur{font-size:.5em;letter-spacing:0;font-weight:700;opacity:1;align-self:center;line-height:1;transform:translateY(.12em)}
+.hero p{font-size:10px;line-height:15px;font-weight:650;letter-spacing:.005em;color:#f5f2ff}
+:root[data-theme=neon] .herofoot,:root[data-theme=light] .herofoot{margin-top:19px;padding-top:13px;border-color:#ffffffd9;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;text-align:center;align-items:stretch;}
+.herofoot>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 10px 0}
+.herofoot>div:first-child{padding:9px 10px 0}
+:root[data-theme=neon] .herofoot>div+div,:root[data-theme=light] .herofoot>div+div{padding:9px 10px 0;border-color:#ffffffd9}
+.herofoot span{font-size:11px;line-height:15px;font-weight:500;color:#f5f2ff;text-align:center}
+.herofoot strong{font-size:16px;line-height:21px;font-weight:700;letter-spacing:0;margin-top:8px;text-align:center}
+.theme-swatch::before,.theme-option[data-select-theme=neon] .theme-swatch::before{background:linear-gradient(90deg,#462ab8,#2e54d9)}
+@media(max-width:350px){:root[data-theme=neon] .hero,:root[data-theme=light] .hero{padding-left:14px;padding-right:14px}.hero p{font-size:10px}.herofoot strong{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="4"/><path d="M3 9h18m-6 5h3m-9-9V3h8v2"/></svg></div><div><h1>Моя зарплата</h1><p class="sub" id="greeting">Личный учет дохода</p></div></div><button class="iconbtn" id="theme" aria-label="Переключить тему" title="Переключить тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon-icon" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/><g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></g></svg></button></header>
+<div class="monthbar"><button class="iconbtn" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="monthlabel"><strong id="monthName"></strong><small id="monthInfo"></small></div><button class="iconbtn" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div id="storageWarning" class="warning" hidden>Хранилище недоступно. Данные могут исчезнуть после закрытия приложения. Сохраните резервную копию.</div>
+<section id="overview" aria-label="Обзор">
+<div class="hero"><div class="eyebrow">Начислено за месяц</div><div class="amount" id="grand"><span class="amt-num">0</span><span class="amt-cur"> ₽</span></div><p id="heroSubtitle">По внесенным сменам</p><div class="herofoot"><div><span>Оклад</span><strong id="baseTotal">0 ₽</strong></div><div><span>Все премии</span><strong id="bonusTotal">0 ₽</strong></div></div></div>
+<div class="action-grid"><button class="btn primary wide add" data-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить смену</button><button class="btn outline wide import-button" data-import><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 10h6m-6 4h6m-6 4h4"/></svg>Импорт графика</button><button class="btn outline wide import-button" id="openMonthly"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8C5 8 6 2 9 3c2 0 3 3 3 5Zm0 0c7 0 6-6 3-5-2 0-3 3-3 5Z"/></svg>Дополнительные премии</button></div><button type="button" class="discrepancy" id="monthlyConflictSummary" hidden><strong>Проверьте дополнительные премии</strong><span id="monthlyConflictText"></span></button>
+<div class="sectionhead"><h2>Выплаты</h2><small>Два раза в месяц</small></div><div class="card pay-card"><div class="payrow"><div class="datebox"><strong>20</strong><span id="payMonth1"></span></div><div class="paytext"><strong>Первая выплата</strong><small>1–15 число · только оклад</small></div><div class="payamount" id="pay1">0 ₽</div></div><div class="payrow"><div class="datebox"><strong>05</strong><span id="payMonth2"></span></div><div class="paytext"><strong>Вторая выплата</strong><small>16–конец месяца + премии</small></div><div class="payamount" id="pay2">0 ₽</div></div><div class="sumbars"><span id="bar1"></span><span id="bar2"></span></div><div class="barlabels"><span id="share1">0%</span><span id="share2">0%</span></div></div>
+<div class="sectionhead"><h2>Отработанные часы</h2><small id="hoursTotal">0 ч</small></div><div class="stats"><div class="stat"><small><i class="dot"></i>Будни</small><strong id="hoursWeek">0</strong><em>290 ₽/ч</em></div><div class="stat"><small><i class="dot"></i>Выходные</small><strong id="hoursEnd">0</strong><em>310 ₽/ч</em></div><div class="stat"><small><i class="dot"></i>Праздники</small><strong id="hoursHol">0</strong><em>580–620 ₽/ч</em></div></div><div class="card night-stat" id="nightStat" hidden><div class="night-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></div><div><h3>Ночные смены</h3><small id="nightCount">0 смен</small></div><strong id="nightTotal">0 ₽</strong></div>
+<div class="sectionhead"><h2>Премии</h2><button class="textbtn" data-tab="settings">Настроить %</button></div><div class="card" id="bonusDetails"></div><details class="card monthly-card" id="monthlyDetails"><summary>Дополнительные премии за месяц</summary><p class="note">Выберите способ учета отдельно для каждого вида. Если выбран итог за месяц, записи по сменам по этому виду не прибавляются. Они сохраняются и снова учитываются при возврате к режиму по сменам. Если итог за месяц меньше суммы по сменам, подтвердите нужное количество перед сохранением.</p><form id="monthlyForm"><div id="monthlyFields"></div><p class="error" id="monthlyError" role="alert"></p><button class="btn primary wide" type="submit">Сохранить дополнительные премии</button></form></details>
+</section>
+<section id="shifts" hidden aria-label="Смены"><div class="sectionhead" style="margin-top:5px"><h2>Календарь смен</h2><small>Нажмите на дату</small></div><div class="card calendar"><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="calgrid" id="calendar"></div><div class="legend"><span><i></i>Есть запись</span><span class="week"><i></i>Выходной</span><span class="hol"><i></i>Праздник</span><span class="night-legend"><i></i>Ночная смена</span></div></div><button class="btn primary wide add" data-add><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить смену</button><button class="btn outline wide import-button" data-import>Вставить график смен</button><div class="sectionhead"><h2>Записи месяца</h2><small id="shiftCount"></small></div><div class="card" id="shiftList"></div><p class="note">На одну дату можно добавить несколько смен. Ночная смена учитывается по дате ее начала.</p></section>
+<section id="settings" hidden aria-label="Настройки"><div class="sectionhead" style="margin-top:5px"><h2>Премия от оклада</h2></div><div class="card premium-card"><div class="premium-top"><div><h3>Процентная премия</h3><small>Считается отдельно от продаж</small></div><div class="bonusvalue" id="percentText">10%</div></div><input id="percent" type="range" min="10" max="30" step="1" value="10" aria-label="Процент премии"><div class="rangeticks"><span>10%</span><span>20%</span><span>30%</span></div><div class="presetrow" id="presets"><button class="preset" data-percent="10">10%</button><button class="preset" data-percent="20">20%</button><button class="preset" data-percent="30">30%</button></div><div class="premium-meta"><div><span>База для премии</span><strong id="percentBaseAmount">0 ₽</strong></div><div><span>Начислится</span><strong id="percentAmount">0 ₽</strong></div></div></div><div class="sectionhead"><h2>Оформление</h2></div><div class="card theme-options" role="group" aria-label="Цветовая тема"><button type="button" class="theme-option" data-select-theme="light" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Light</button><button type="button" class="theme-option" data-select-theme="neon" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>Neon Dark</button></div><div class="sectionhead"><h2>Тарифы</h2></div><div class="card"><div class="lineitem"><span>Будний день</span><strong>290 ₽/ч</strong></div><div class="lineitem"><span>Суббота и воскресенье</span><strong>310 ₽/ч</strong></div><div class="lineitem"><span>Праздничный будний день</span><strong>580 ₽/ч</strong></div><div class="lineitem"><span>Праздничный выходной</span><strong>620 ₽/ч</strong></div><div class="lineitem"><span>Ночная смена (без премий)</span><strong>2 500 ₽/смена</strong></div><div class="lineitem"><span>Отзыв</span><strong>100 ₽</strong></div><div class="lineitem"><span>Шопер</span><strong>18 ₽</strong></div><div class="lineitem"><span>Продажа чайных</span><strong>99 ₽</strong></div><div class="lineitem"><span>Моти</span><strong>27 ₽</strong></div></div><p class="note">Автоматически учитываются федеральные праздники РФ. Переносы выходных и местные праздники можно указать вручную при внесении смены. Процентная премия берется только с обычной ставки.</p><div class="sectionhead"><h2>Мои данные</h2></div><div class="card settingbuttons"><button id="exportCsv" class="btn outline">Скачать отчет за месяц (CSV)</button><button id="backup" class="btn outline">Сохранить резервную копию (JSON)</button><button id="restore" class="btn outline">Восстановить из копии</button><button id="rawBackup" class="btn outline" hidden>Скачать исходные данные для восстановления</button><input id="file" class="fileinput" type="file" accept=".json,application/json"></div><p class="note">Записи хранятся в этом браузере или WebView Telegram. Синхронизации между устройствами нет. Резервная копия содержит все месяцы; восстановление заменяет текущие записи. Обычные JSON и CSV не зашифрованы. Не передавайте эти файлы посторонним.</p></section>
+</main>
+<nav class="nav" aria-label="Разделы"><div class="navinner" data-active="overview"><button data-tab="overview" aria-current="page"><span class="navicon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Обзор</button><button data-tab="shifts"><span class="navicon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></span>Смены</button><button data-tab="settings"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--surface)"/><circle cx="15" cy="17" r="3" fill="var(--surface)"/></svg></span>Настройки</button></div></nav>
+<dialog id="editor"><form id="shiftForm" class="sheet" novalidate><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2 id="editorTitle">Новая смена</h2><p class="sub" id="editorSubtitle">Укажите часы и продажи</p></div><button type="button" class="iconbtn" id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="sheet-body"><div class="fieldgrid"><div class="field"><label for="date">Дата</label><input id="date" type="date" min="1900-01-01" max="2199-12-31" required></div><div class="field"><label>Тип смены</label><input id="dayType" type="hidden" value="auto"><div id="dayTypePicker" class="type-picker" role="group" aria-label="Тип смены"></div></div></div><div class="typehint" id="typeHint"></div><div id="nightNotice" class="night-notice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><div><small>Фиксированная оплата</small><strong>2 500 ₽</strong><p>За всю смену. Без процентной и дополнительных премий.</p></div></div><div id="dayFields"><div class="field"><label for="hours">Отработано часов</label><input id="hours" inputmode="decimal" placeholder="8,5 или 8:30" autocomplete="off" maxlength="5"><div class="hourchips"><button type="button" data-hours="4">4 ч</button><button type="button" data-hours="6">6 ч</button><button type="button" data-hours="8">8 ч</button><button type="button" data-hours="10">10 ч</button><button type="button" data-hours="12">12 ч</button></div></div><div class="smalltitle">Дополнительные премии</div><p class="note" id="shiftMonthlyNote" hidden></p><div class="countergrid" id="counterGrid"></div></div></div><div class="sheet-footer"><div class="preview"><span id="previewLabel">За смену, без процентной премии</span><strong id="dayPreview">0 ₽</strong></div><p class="error" id="formError" role="alert"></p><button class="btn primary wide" type="submit">Сохранить смену</button><button class="delete" type="button" id="deleteShift" hidden>Удалить запись</button></div></form></dialog>
+<dialog id="dayDialog"><div class="sheet"><div class="sheet-header"><div class="sheethead"><div><h2 id="dayTitle">Смены за день</h2><p class="sub" id="daySubtitle"></p></div><button type="button" class="iconbtn" id="dayClose" aria-label="Закрыть" autofocus>✕</button></div></div><div class="sheet-body"><p class="day-shift-summary">Выберите смену для редактирования или добавьте еще одну.</p><div class="day-shift-list" id="dayShiftList"></div></div><div class="sheet-footer"><button type="button" class="btn primary wide" id="dayAdd">+ Добавить еще смену</button></div></div></dialog>
+<dialog id="importDialog"><div class="sheet"><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2>Импорт графика</h2><p class="sub">Вставьте сообщение целиком</p></div><button class="iconbtn" id="importClose" aria-label="Закрыть" autofocus>✕</button></div></div><div class="sheet-body"><div class="field"><label for="importYear">Год (если не указан в тексте)</label><input id="importYear" type="number" min="1900" max="2199"></div><textarea aria-label="Текст графика смен" class="import-text" id="importText" maxlength="30000" placeholder="График декабрь&#10;Имя Фамилия&#10;&#10;3.12 10-22&#10;4.12 ночь"></textarea><p class="note">На одну дату можно указать несколько строк, например «4.12 10-16» и «4.12 ночь». Совпадающие смены не дублируются. При неоднозначном совпадении измените записи вручную. Остальные смены не удаляются.</p><p id="importError" class="import-error" role="alert"></p><button class="btn outline wide" id="importParse">Проверить график</button><div id="importResult" hidden><div class="import-summary" id="importSummary"></div><div class="import-preview" id="importList"></div></div></div><div class="sheet-footer" id="importFooter" hidden><button class="btn primary wide import-button" id="importSave">Сохранить все смены</button></div></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="cryptoDialog" aria-labelledby="cryptoTitle"><form class="sheet" id="cryptoForm"><div class="sheet-header"><div class="handle"></div><div class="sheethead"><div><h2 id="cryptoTitle">Защищенная копия</h2><p class="sub" id="cryptoHint"></p></div><button type="button" class="iconbtn" id="cryptoClose" aria-label="Закрыть">×</button></div></div><div class="sheet-body"><div class="field"><label for="cryptoPassword">Пароль</label><input id="cryptoPassword" type="password" autocomplete="off" maxlength="256" required></div><p class="note">Пароль не сохраняется. Без него восстановить защищенную копию невозможно.</p><p class="error" id="cryptoError" role="alert"></p></div><div class="sheet-footer"><button class="btn primary wide" id="cryptoSubmit" type="submit">Продолжить</button></div></form></dialog>
+<script>
+(function(){
+"use strict";
+const modules={
+"app.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const format_js_1 = require("./shared/format.js");
+const payroll_js_1 = require("./domain/payroll.js");
+const validation_js_1 = require("./domain/validation.js");
+const crypto_js_1 = require("./infrastructure/crypto.js");
+const schedule_js_1 = require("./features/schedule.js");
+const storage_js_1 = require("./infrastructure/storage.js");
+const telegram_js_1 = require("./infrastructure/telegram.js");
+const download_js_1 = require("./infrastructure/download.js");
+const motion_js_1 = require("./presentation/motion.js");
+const themes_js_1 = require("./presentation/themes.js");
+'use strict';
+const $ = id => document.getElementById(id);
+const tg = window.Telegram?.WebApp;
+const root = document.documentElement;
+const { applyViewport, fluidHaptic } = (0, telegram_js_1.createTelegramBridge)(tg, root);
+const repo = (0, storage_js_1.createStorage)({ getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) }, tg?.initDataUnsafe?.user?.id);
+const { fluidMotion, fluidAnimate, setText, markReady } = (0, motion_js_1.createMotion)($);
+const today = new Date();
+const todayKey = (0, format_js_1.dateKey)(today.getFullYear(), today.getMonth(), today.getDate());
+let year = today.getFullYear(), month = today.getMonth(), tab = 'overview', editing = null;
+function persist(options) { const ok = repo.persist(options); showStorageStatus(); return ok; }
+function showStorageStatus() { const w = $('storageWarning'); w.hidden = repo.storageOK; w.textContent = repo.storageMessage || 'Хранилище недоступно. Данные могут исчезнуть после закрытия приложения. Сохраните резервную копию.'; $('rawBackup').hidden = !repo.storageBlocked || repo.lastStored === null; }
+const mk = () => `${year}-${(0, format_js_1.pad)(month + 1)}`;
+function monthRecords() { return Object.entries(repo.state.records).filter(([, r]) => r.date.startsWith(mk() + '-')).map(([id, r]) => ({ ...r, id })).sort((a, b) => a.date.localeCompare(b.date) || (a.type === 'night') - (b.type === 'night') || ((a.start ?? 1441) - (b.start ?? 1441))); }
+const currentPercent = () => repo.state.bonuses[mk()] ?? 10;
+const manualFor = (key = mk()) => repo.state.monthlyExtras[key] || {};
+const isManual = (manual, key) => Object.prototype.hasOwnProperty.call(manual, key);
+const effectiveShiftExtra = r => r.type === 'night' ? 0 : payroll_js_1.ITEMS.reduce((a, x) => a + (isManual(manualFor(r.date.slice(0, 7)), x.key) ? 0 : r[x.key] * x.rate * 100), 0);
+function normalizeQuantity(input) { const value = input.value; if (/^\d+$/.test(value)) {
+    const normalized = value.replace(/^0+(?=\d)/, '');
+    if (normalized !== value)
+        input.value = normalized;
+} }
+function prepareQuantity(input) { let autoCleared = false; input.addEventListener('focus', () => { autoCleared = input.value === '0'; if (autoCleared)
+    input.value = ''; }); input.addEventListener('blur', () => { if (input.value === '' && !input.validity.badInput) {
+    input.value = '0';
+    if (!autoCleared)
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+} autoCleared = false; }); input.addEventListener('input', () => { autoCleared = false; normalizeQuantity(input); }); }
+const monthlyConfirmed = new Map();
+let monthlyDirty = false;
+function discardMonthlyDraft() { if (!monthlyDirty)
+    return true; if (!confirm('Несохраненные изменения дополнительных премий будут сброшены. Продолжить?'))
+    return false; renderMonthly((0, payroll_js_1.calculate)(monthRecords(), currentPercent(), manualFor())); return true; }
+function discrepancyKey(item, shift, count) { return `${mk()}:${item.key}:${shift}:${count}`; }
+function savedConfirmation(item, shift, count) { const c = repo.state.confirmations[mk()]?.[item.key]; return c?.shift === shift && c?.count === count; }
+function renderMonthly(s) {
+    const manual = manualFor(), fields = $('monthlyFields');
+    fields.replaceChildren();
+    monthlyDirty = false;
+    monthlyConfirmed.clear();
+    setText('monthlyError', '');
+    const conflicts = payroll_js_1.ITEMS.filter(i => isManual(manual, i.key) && manual[i.key] < s.shiftCounts[i.key] && !savedConfirmation(i, s.shiftCounts[i.key], manual[i.key]));
+    $('monthlyConflictSummary').hidden = !conflicts.length;
+    setText('monthlyConflictText', conflicts.map(i => `${i.label}: по сменам ${s.shiftCounts[i.key]}, за месяц ${manual[i.key]}`).join('; ') + (conflicts.length ? '. Сейчас учитывается сохраненный итог за месяц. Нажмите, чтобы проверить.' : ''));
+    for (const item of payroll_js_1.ITEMS) {
+        const shift = s.shiftCounts[item.key], row = document.createElement('div');
+        row.className = 'monthly-entry';
+        row.innerHTML = `<div class="monthly-entry-head"><div><strong>${item.label}</strong><div class="monthly-rate">${item.rate} ₽ за шт.</div></div><div class="monthly-badge">По сменам: ${shift} шт.</div></div><div class="monthly-controls"><div class="mode-toggle" role="group" aria-label="Способ учета: ${item.label}"><button type="button" class="mode-btn" id="mode-shift-${item.key}">По сменам</button><button type="button" class="mode-btn" id="mode-month-${item.key}">За месяц</button></div><label class="monthly-inputwrap" id="wrap-${item.key}"><span>Количество</span><input aria-label="Количество: ${item.label}" id="monthly-${item.key}" type="number" inputmode="numeric" min="0" max="999999" step="1" required></label></div><div class="monthly-source" id="source-${item.key}"></div><div class="discrepancy" id="conflict-${item.key}" hidden role="group" aria-label="Расхождение: ${item.label}"><strong>Обнаружено расхождение</strong><p id="conflict-text-${item.key}"></p><div class="discrepancy-actions"><button type="button" class="btn outline" id="use-shift-${item.key}"></button><button type="button" class="btn outline" id="use-month-${item.key}" aria-pressed="false"></button></div><p class="discrepancy-status" id="conflict-status-${item.key}" aria-live="polite"></p></div>`;
+        fields.append(row);
+        const input = $('monthly-' + item.key), warning = $('conflict-' + item.key), useShift = $('use-shift-' + item.key), useMonth = $('use-month-' + item.key), shiftBtn = $('mode-shift-' + item.key), monthBtn = $('mode-month-' + item.key), source = $('source-' + item.key), wrap = $('wrap-' + item.key);
+        prepareQuantity(input);
+        if (savedConfirmation(item, shift, manual[item.key]))
+            monthlyConfirmed.set(item.key, discrepancyKey(item, shift, manual[item.key]));
+        let mode = isManual(manual, item.key) ? 'month' : 'shift';
+        input.value = isManual(manual, item.key) ? manual[item.key] : shift;
+        function applyMode(nextMode, { reset = false } = {}) { mode = nextMode; input.dataset.mode = mode; shiftBtn.classList.toggle('active', mode === 'shift'); monthBtn.classList.toggle('active', mode === 'month'); shiftBtn.setAttribute('aria-pressed', String(mode === 'shift')); monthBtn.setAttribute('aria-pressed', String(mode === 'month')); input.disabled = mode === 'shift'; wrap.classList.toggle('is-disabled', input.disabled); if (reset && input.disabled)
+            input.value = shift; update(); }
+        function update() { const count = Number(input.value || 0); const lower = mode === 'month' && input.value.trim() !== '' && Number.isInteger(count) && count >= 0 && count < shift; source.textContent = mode === 'month' ? `Сейчас для расчета берется итог за месяц: ${input.value.trim() === '' ? '—' : count} шт.` : `Сейчас для расчета берется сумма по сменам: ${shift} шт.`; warning.hidden = !lower; if (!lower) {
+            setText('conflict-status-' + item.key, '');
+            return;
+        } const confirmed = monthlyConfirmed.get(item.key) === discrepancyKey(item, shift, count); setText('conflict-text-' + item.key, `По сменам: ${shift} шт. (${(0, format_js_1.rub)(shift * item.rate * 100)}). За месяц: ${count} шт. (${(0, format_js_1.rub)(count * item.rate * 100)}). Выберите, какое количество учитывать.`); useShift.textContent = `Использовать ${shift} шт. по сменам`; useMonth.textContent = `Использовать ${count} шт. за месяц`; useMonth.setAttribute('aria-pressed', String(confirmed)); setText('conflict-status-' + item.key, confirmed ? 'Выбран итог за месяц. Нажмите «Сохранить дополнительные премии».' : 'Количество не суммируется.'); }
+        shiftBtn.onclick = () => { monthlyDirty = true; monthlyConfirmed.delete(item.key); setText('monthlyError', ''); applyMode('shift', { reset: true }); };
+        monthBtn.onclick = () => { monthlyDirty = true; monthlyConfirmed.delete(item.key); setText('monthlyError', ''); applyMode('month'); };
+        input.oninput = () => { monthlyDirty = true; normalizeQuantity(input); monthlyConfirmed.delete(item.key); setText('monthlyError', ''); update(); };
+        useShift.onclick = () => { shiftBtn.click(); };
+        useMonth.onclick = () => { monthlyDirty = true; monthlyConfirmed.set(item.key, discrepancyKey(item, shift, Number(input.value))); setText('monthlyError', ''); update(); };
+        applyMode(mode);
+    }
+}
+function openMonthlyDetails() { $('monthlyDetails').open = true; $('monthlyDetails').scrollIntoView({ block: 'start', behavior: fluidMotion() ? 'smooth' : 'auto' }); }
+$('openMonthly').onclick = openMonthlyDetails;
+$('monthlyConflictSummary').onclick = openMonthlyDetails;
+$('monthlyForm').onsubmit = e => { e.preventDefault(); const manual = {}, confirmed = {}, s = (0, payroll_js_1.calculate)(monthRecords(), 0); for (const item of payroll_js_1.ITEMS) {
+    const input = $('monthly-' + item.key);
+    if (input.dataset.mode !== 'month')
+        continue;
+    const count = Number(input.value), shift = s.shiftCounts[item.key];
+    if (!input.value.trim() || !Number.isInteger(count) || count < 0 || count > 999999) {
+        setText('monthlyError', 'Укажите целое количество от 0 до 999999.');
+        return;
+    }
+    if (count < shift && monthlyConfirmed.get(item.key) !== discrepancyKey(item, shift, count)) {
+        setText('monthlyError', `Подтвердите количество: ${item.label}.`);
+        $('conflict-' + item.key).scrollIntoView({ block: 'center', behavior: fluidMotion() ? 'smooth' : 'auto' });
+        return;
+    }
+    manual[item.key] = count;
+    if (count < shift)
+        confirmed[item.key] = { shift, count };
+} if (Object.keys(confirmed).length)
+    repo.state.confirmations[mk()] = confirmed;
+else
+    delete repo.state.confirmations[mk()]; if (Object.keys(manual).length)
+    repo.state.monthlyExtras[mk()] = manual;
+else
+    delete repo.state.monthlyExtras[mk()]; persist(); render(); notify(repo.storageOK ? 'Дополнительные премии сохранены' : 'Премии сохранены только до закрытия', repo.storageOK ? 'success' : 'warning'); };
+function fluidMonth(delta) { const frames = [{ opacity: .65, transform: `translateX(${delta > 0 ? 8 : -8}px)` }, { opacity: 1, transform: 'translateX(0)' }]; fluidAnimate(document.querySelector('.monthlabel'), frames); if (tab === 'shifts')
+    fluidAnimate($('calendar'), frames); }
+function line(label, value, cls = '') { const el = document.createElement('div'); el.className = 'lineitem ' + cls; const a = document.createElement('span'), b = document.createElement('strong'); a.textContent = label; b.textContent = value; el.append(a, b); return el; }
+function render() { const records = monthRecords(), p = currentPercent(), s = (0, payroll_js_1.calculate)(records, p, manualFor()); setText('monthName', `${format_js_1.monthNames[month]} ${year}`); setText('monthInfo', `${records.length} ${plural(records.length, 'запись', 'записи', 'записей')}`); setText('grand', (0, format_js_1.rub)(s.total)); setText('heroSubtitle', `${s.days} ${plural(s.days, 'рабочий день', 'рабочих дня', 'рабочих дней')} · ${(0, format_js_1.num)(s.hours.weekday + s.hours.weekend + s.hours.holiday)} ч${s.nights ? ' · ночь: ' + s.nights : ''}`); setText('baseTotal', (0, format_js_1.rub)(s.base)); setText('bonusTotal', (0, format_js_1.rub)(s.percentBonus + s.extra)); setText('payMonth1', format_js_1.monthShort[month]); setText('payMonth2', format_js_1.monthShort[(month + 1) % 12] + (month === 11 ? ' ' + String(year + 1).slice(-2) : '')); setText('pay1', (0, format_js_1.rub)(s.first)); setText('pay2', (0, format_js_1.rub)(s.pay2)); const share = s.total ? Math.round(s.first / s.total * 100) : 0; setText('share1', share + '%'); setText('share2', (s.total ? 100 - share : 0) + '%'); $('bar1').style.width = share + '%'; $('bar2').style.width = (s.total ? 100 - share : 0) + '%'; setText('hoursTotal', (0, format_js_1.num)(s.hours.weekday + s.hours.weekend + s.hours.holiday) + ' ч'); setText('hoursWeek', (0, format_js_1.num)(s.hours.weekday)); setText('hoursEnd', (0, format_js_1.num)(s.hours.weekend)); setText('hoursHol', (0, format_js_1.num)(s.hours.holiday)); $('nightStat').hidden = !s.nights; setText('nightCount', `${s.nights} ${plural(s.nights, 'смена', 'смены', 'смен')}`); setText('nightTotal', (0, format_js_1.rub)(s.nightPay)); $('bonusDetails').replaceChildren(line('База для процентной премии', (0, format_js_1.rub)(s.percentBase)), line(`Премия ${p}% с оклада`, (0, format_js_1.rub)(s.percentBonus)), ...payroll_js_1.ITEMS.map(i => line(`${i.label} · ${s.counts[i.key]} × ${i.rate} ₽${isManual(manualFor(), i.key) ? " (за месяц)" : ""}`, (0, format_js_1.rub)(s.counts[i.key] * i.rate * 100))), line('Всего премий', (0, format_js_1.rub)(s.percentBonus + s.extra), 'total')); $('percent').value = p; setText('percentText', p + '%'); setText('percentBaseAmount', (0, format_js_1.rub)(s.percentBase)); setText('percentAmount', (0, format_js_1.rub)(s.percentBonus)); document.querySelectorAll('[data-percent]').forEach(b => b.classList.toggle('active', Number(b.dataset.percent) === p)); renderMonthly(s); renderCalendar(); renderList(records); showStorageStatus(); $('prev').disabled = year === 1900 && month === 0; $('next').disabled = year === 2199 && month === 11; }
+function plural(n, a, b, c) { return n % 100 >= 11 && n % 100 <= 14 ? c : n % 10 === 1 ? a : n % 10 >= 2 && n % 10 <= 4 ? b : c; }
+function renderCalendar() { const grid = $('calendar'); grid.replaceChildren(); const offset = (new Date(year, month, 1).getDay() + 6) % 7; for (let i = 0; i < offset; i++)
+    grid.append(document.createElement('span')); const max = new Date(year, month + 1, 0).getDate(); for (let d = 1; d <= max; d++) {
+    const key = (0, format_js_1.dateKey)(year, month, d), entries = (0, payroll_js_1.recordsForDate)(repo.state.records, key), r = entries[0]?.[1], info = (0, payroll_js_1.dayInfo)(key, r?.type || 'auto'), b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day ' + info.category + (r ? ' filled' : '') + (entries.length > 1 ? ' multiple' : '') + (key === todayKey ? ' today' : '');
+    b.dataset.date = key;
+    b.setAttribute('aria-label', `${d} ${format_js_1.monthNames[month]}, ${entries.length ? entries.length + ' ' + plural(entries.length, 'смена', 'смены', 'смен') : info.label}`);
+    const n = document.createElement('span');
+    n.textContent = d;
+    b.append(n);
+    if (entries.length) {
+        const h = document.createElement('small');
+        h.textContent = entries.length > 1 ? entries.length + ' см.' : r.type === 'night' ? 'Ночь' : r.hours ? (Number.isInteger(r.minutes) ? (0, payroll_js_1.durationText)(r) : (0, format_js_1.num)(r.hours) + 'ч') : 'прем.';
+        b.append(h);
+    }
+    else if (info.category === 'holiday') {
+        const h = document.createElement('small');
+        h.textContent = '×2';
+        b.append(h);
+    }
+    b.onclick = () => openDay(key);
+    grid.append(b);
+} }
+function clockText(n) { return (0, format_js_1.pad)(Math.floor(n / 60)) + ':' + (0, format_js_1.pad)(n % 60); }
+function shiftButton(r, id) { const i = (0, payroll_js_1.dayInfo)(r.date, r.type), extra = effectiveShiftExtra(r), b = document.createElement('button'); b.className = 'shiftrow'; b.type = 'button'; b.dataset.shiftId = id; const date = document.createElement('div'); date.className = 'datebox'; const day = document.createElement('strong'); day.textContent = Number(r.date.slice(-2)); const m = document.createElement('span'); m.textContent = format_js_1.monthShort[(0, format_js_1.parts)(r.date)[1] - 1]; date.append(day, m); const details = document.createElement('div'); details.className = 'details'; const t = document.createElement('strong'); t.textContent = r.type === 'night' ? 'Ночная смена' : `${Number.isInteger(r.minutes) ? (0, payroll_js_1.durationText)(r) + ' (ч:мин)' : (0, format_js_1.num)(r.hours) + ' ч'} · ${i.label}`; const st = document.createElement('small'); st.textContent = r.type === 'night' ? 'Фиксированная оплата · без премий' : `${r.start !== undefined ? clockText(r.start) + '-' + clockText(r.end) + ' · ' : ''}${i.rate} ₽/ч${extra ? ' · доп. ' + (0, format_js_1.rub)(extra) : ''}`; details.append(t, st); const right = document.createElement('div'); right.className = 'right'; right.textContent = (0, format_js_1.rub)((0, payroll_js_1.shiftPay)(r)); const hint = document.createElement('small'); hint.textContent = 'оклад'; right.append(hint); b.append(date, details, right); b.onclick = () => { if ($('dayDialog').open)
+    closeDay(); openEditor(r.date, id); }; return b; }
+let fluidListMonth = null, fluidListIds = new Set();
+function renderList(records) { const sameMonth = fluidListMonth === mk(), oldIds = fluidListIds; fluidListMonth = mk(); fluidListIds = new Set(records.map(r => r.id)); let animated = 0; const el = $('shiftList'); el.replaceChildren(); setText('shiftCount', String(records.length)); if (!records.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerHTML = '<strong>Пока нет записей</strong>Выберите дату в календаре или добавьте первую смену.';
+    el.append(empty);
+    return;
+} for (const r of records) {
+    const b = shiftButton(r, r.id);
+    if (sameMonth && !oldIds.has(r.id) && animated++ < 8)
+        b.classList.add('fluid-new-row');
+    el.append(b);
+} }
+let daySelected = null;
+function closeDay() { if ($('dayDialog').open)
+    $('dayDialog').close(); syncBackButton(); }
+function openDay(key) { if (!discardMonthlyDraft())
+    return; const rows = (0, payroll_js_1.recordsForDate)(repo.state.records, key); if (!rows.length) {
+    openEditor(key);
+    return;
+} daySelected = key; setText('dayTitle', key.split('-').reverse().join('.')); setText('daySubtitle', `${rows.length} ${plural(rows.length, 'смена', 'смены', 'смен')} · ${(0, format_js_1.rub)(rows.reduce((a, [, r]) => a + (0, payroll_js_1.shiftPay)(r), 0))} оклад`); $('dayShiftList').replaceChildren(...rows.map(([id, r]) => shiftButton(r, id))); lockModal(); $('dayDialog').showModal(); $('dayDialog').querySelector('.sheet-body').scrollTop = 0; syncBackButton(); }
+$('dayClose').onclick = closeDay;
+$('dayAdd').onclick = () => { const key = daySelected; closeDay(); openEditor(key); };
+$('dayDialog').addEventListener('close', syncBackButton);
+function switchTab(name) { if (name === tab) {
+    window.scrollTo(0, 0);
+    return;
+} if (!discardMonthlyDraft())
+    return; tab = name; document.querySelector('.navinner').dataset.active = name; fluidHaptic(); for (const t of ['overview', 'shifts', 'settings'])
+    $(t).hidden = t !== name; document.querySelectorAll('.nav [data-tab]').forEach(b => { if (b.dataset.tab === name)
+    b.setAttribute('aria-current', 'page');
+else
+    b.removeAttribute('aria-current'); }); window.scrollTo(0, 0); }
+function changeMonth(delta) { if (!discardMonthlyDraft())
+    return; const d = new Date(year, month + delta, 1); year = d.getFullYear(); month = d.getMonth(); render(); fluidMonth(delta); fluidHaptic(); }
+$('prev').onclick = () => changeMonth(-1);
+$('next').onclick = () => changeMonth(1);
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => openEditor(mk() === todayKey.slice(0, 7) ? todayKey : (0, format_js_1.dateKey)(year, month, 1)));
+function setPercent(p) { const changed = p !== currentPercent(); repo.state.bonuses[mk()] = p; persist(); render(); if (changed)
+    fluidHaptic(); }
+$('percent').oninput = e => setPercent(Number(e.target.value));
+document.querySelectorAll('[data-percent]').forEach(b => b.onclick = () => setPercent(Number(b.dataset.percent)));
+for (const i of payroll_js_1.ITEMS) {
+    const box = document.createElement('div');
+    box.className = 'counter';
+    box.innerHTML = `<label for="${i.key}">${i.label}</label><small>${i.rate} ₽ за шт.</small><div class="stepper"><button type="button" aria-label="Уменьшить: ${i.label}" data-delta="-1">−</button><input id="${i.key}" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"><button type="button" aria-label="Увеличить: ${i.label}" data-delta="1">+</button></div>`;
+    box.querySelectorAll('button').forEach(b => b.onclick = () => { const v = $(i.key); v.value = Math.max(0, Math.min(9999, (Number.isInteger(Number(v.value)) ? Number(v.value) : 0) + Number(b.dataset.delta))); preview(); });
+    prepareQuantity(box.querySelector('input'));
+    box.querySelector('input').oninput = e => { normalizeQuantity(e.target); preview(); };
+    $('counterGrid').append(box);
+}
+function parseHours() { const raw = $('hours').value.trim().replace(',', '.'); if (raw === '')
+    return { hours: 0 }; const clock = raw.match(/^(\d{1,2}):(\d{2})$/); if (clock) {
+    const h = Number(clock[1]), m = Number(clock[2]);
+    if (m > 59 || h > 24 || h === 24 && m > 0)
+        return { hours: NaN };
+    const minutes = h * 60 + m;
+    return { hours: Math.round(minutes / 60 * 100) / 100, minutes };
+} if (!/^\d{1,2}(\.\d{1,2})?$/.test(raw))
+    return { hours: NaN }; return { hours: Number(raw) }; }
+function readForm() { const r = { date: $('date').value, type: $('dayType').value, ...parseHours() }; if (r.type === 'night') {
+    r.hours = 0;
+    for (const i of payroll_js_1.ITEMS)
+        r[i.key] = 0;
+    return (0, payroll_js_1.cleanRecord)(r);
+} for (const i of payroll_js_1.ITEMS) {
+    const input = $(i.key);
+    r[i.key] = input.validity.badInput ? NaN : input.value === '' ? 0 : Number(input.value);
+} return (0, payroll_js_1.cleanRecord)(r); }
+const SHIFT_TYPE_OPTIONS = [
+    ['auto', 'Автоматически', 'Ставка определяется по дате'],
+    ['weekday', 'Будний', '290 ₽/ч'], ['weekend', 'Выходной', '310 ₽/ч'],
+    ['holiday', 'Праздник ×2', 'Двойная ставка по дате'],
+    ['holidayWeekday', 'Праздник', '580 ₽/ч'], ['holidayWeekend', 'Праздник', '620 ₽/ч'],
+    ['night', 'Ночная смена', '2 500 ₽ за смену, без премий']
+];
+function renderTypePicker() { const wrap = $('dayTypePicker'); wrap.replaceChildren(); for (const [value, title, note] of SHIFT_TYPE_OPTIONS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'type-chip';
+    b.dataset.value = value;
+    const strong = document.createElement('strong'), small = document.createElement('small');
+    strong.textContent = title;
+    small.textContent = note;
+    b.append(strong, small);
+    b.onclick = () => { if ($('dayType').value === value)
+        return; $('dayType').value = value; preview(); fluidHaptic(); };
+    wrap.append(b);
+} syncTypePicker(); }
+function syncTypePicker() { const value = $('dayType').value; document.querySelectorAll('#dayTypePicker .type-chip').forEach(b => { const active = b.dataset.value === value; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); }); }
+function preview() { syncTypePicker(); const key = $('date').value, night = $('dayType').value === 'night'; $('dayFields').hidden = night; $('nightNotice').hidden = !night; setText('editorSubtitle', night ? 'Фиксированная оплата за смену' : 'Укажите часы и продажи'); setText('previewLabel', night ? 'За ночную смену' : 'За смену, без процентной премии'); const excluded = payroll_js_1.ITEMS.filter(i => isManual(manualFor(key.slice(0, 7)), i.key)); $('shiftMonthlyNote').hidden = !excluded.length; setText('shiftMonthlyNote', excluded.length ? 'Учитываются отдельно за месяц: ' + excluded.map(i => i.label).join(', ') + '. Записи по этим видам сохраняются, но не прибавляются к зарплате.' : ''); if ((0, format_js_1.validDate)(key)) {
+    const info = (0, payroll_js_1.dayInfo)(key, $('dayType').value);
+    setText('typeHint', night ? 'Ночная смена' : `${info.label} · ${info.rate} ₽/ч`);
+}
+else
+    setText('typeHint', 'Выберите дату'); try {
+    const r = readForm();
+    const i = (0, payroll_js_1.dayInfo)(r.date, r.type);
+    setText('dayPreview', (0, format_js_1.rub)((0, payroll_js_1.shiftPay)(r) + effectiveShiftExtra(r)));
+}
+catch (e) {
+    setText('dayPreview', '—');
+} }
+function loadEditor(key, id = null) { const r = id ? repo.state.records[id] : null; editing = r ? id : null; setText('editorTitle', r ? 'Редактировать смену' : 'Новая смена'); $('date').value = key; $('dayType').value = r?.type || 'auto'; $('hours').value = r ? Number.isInteger(r.minutes) ? (0, payroll_js_1.durationText)(r) : String(r.hours).replace('.', ',') : ''; for (const i of payroll_js_1.ITEMS)
+    $(i.key).value = r?.[i.key] ?? 0; $('deleteShift').hidden = !r; setText('formError', ''); preview(); }
+function openEditor(key, id = null) { if (!discardMonthlyDraft())
+    return; loadEditor(key, id); lockModal(); $('editor').showModal(); $('editor').querySelector('.sheet-body').scrollTop = 0; syncBackButton(); }
+let lockedScroll = null;
+function lockModal() { if (lockedScroll !== null)
+    return; lockedScroll = window.scrollY; root.style.setProperty('--locked-scroll', `-${lockedScroll}px`); root.classList.add('modal-open'); document.body.classList.add('modal-open'); }
+function unlockModal() { if (lockedScroll === null)
+    return; const y = lockedScroll; lockedScroll = null; root.classList.remove('modal-open'); document.body.classList.remove('modal-open'); root.style.removeProperty('--locked-scroll'); window.scrollTo(0, y); }
+function syncBackButton() { const open = $('editor').open || $('importDialog').open || $('dayDialog').open || $('cryptoDialog').open; if (open)
+    lockModal();
+else
+    unlockModal(); applyViewport(); try {
+    if (open)
+        tg?.BackButton?.show();
+    else
+        tg?.BackButton?.hide();
+}
+catch (e) { } }
+document.addEventListener('focusin', applyViewport);
+document.addEventListener('focusout', () => requestAnimationFrame(applyViewport));
+function closeEditor() { if ($('editor').open)
+    $('editor').close(); syncBackButton(); }
+$('close').onclick = closeEditor;
+$('editor').addEventListener('close', syncBackButton);
+try {
+    tg?.BackButton?.onClick(() => { $('cryptoDialog').open ? closeCrypto() : $('importDialog').open ? closeImport() : $('dayDialog').open ? closeDay() : closeEditor(); });
+}
+catch (e) { }
+$('date').onchange = preview;
+$('hours').oninput = preview;
+document.querySelectorAll('[data-hours]').forEach(b => b.onclick = () => { $('hours').value = b.dataset.hours; preview(); });
+renderTypePicker();
+$('shiftForm').onsubmit = e => { e.preventDefault(); let r; try {
+    r = readForm();
+}
+catch (e) {
+    setText('formError', 'Проверьте дату, часы (0-24, десятичные или ЧЧ:ММ) и количество продаж (0-9999).');
+    return;
+} if (r.type !== 'night' && !r.hours && !payroll_js_1.ITEMS.some(i => r[i.key])) {
+    setText('formError', 'Укажите часы или хотя бы одну дополнительную премию.');
+    return;
+} if (r.type === 'night' && editing && repo.state.records[editing]?.type !== 'night' && (repo.state.records[editing]?.hours || payroll_js_1.ITEMS.some(i => repo.state.records[editing]?.[i.key])) && !confirm('Заменить дневную запись ночной сменой? Часы и дополнительные премии этой записи будут удалены.'))
+    return; const old = editing ? repo.state.records[editing] : null; if (old && old.start !== undefined && r.type !== 'night') {
+    const minutes = Number.isInteger(r.minutes) ? r.minutes : r.hours * 60;
+    if (Math.abs(minutes - old.minutes) < 1e-8) {
+        r.minutes = old.minutes;
+        r.hours = old.hours;
+        r.start = old.start;
+        r.end = old.end;
+    }
+    else if (minutes > 0 && Math.abs(minutes - Math.round(minutes)) < 1e-8 && old.start + Math.round(minutes) <= 1440) {
+        const end = old.start + Math.round(minutes);
+        if (!confirm(`Сохранить начало смены ${clockText(old.start)} и изменить окончание на ${clockText(end)}?`))
+            return;
+        r.minutes = Math.round(minutes);
+        r.hours = Math.round(r.minutes / 60 * 100) / 100;
+        r.start = old.start;
+        r.end = end;
+    }
+    else if (!confirm('Новая длительность не позволяет сохранить исходный интервал. Сохранить только количество часов, без времени начала и окончания?'))
+        return;
+} const others = (0, payroll_js_1.recordsForDate)(repo.state.records, r.date).filter(([id]) => id !== editing); if (others.some(([, v]) => (0, schedule_js_1.overlapping)(r, v))) {
+    setText('formError', 'Эта смена пересекается по времени с другой записью. Измените дату или длительность.');
+    return;
+} const same = others.some(([, v]) => r.type === v.type && (0, payroll_js_1.durationHours)(r) === (0, payroll_js_1.durationHours)(v) && payroll_js_1.ITEMS.every(i => r[i.key] === v[i.key]) && (r.start === undefined || v.start === undefined || r.start === v.start)); if (same && (!old || old.date !== r.date || old.type !== r.type || (0, payroll_js_1.durationHours)(old) !== (0, payroll_js_1.durationHours)(r) || payroll_js_1.ITEMS.some(i => old[i.key] !== r[i.key])) && !confirm('На эту дату уже есть похожая смена. Добавить отдельную запись?'))
+    return; const id = old && old.date === r.date ? editing : (0, payroll_js_1.newRecordKey)(repo.state.records, r.date); if (editing && editing !== id)
+    delete repo.state.records[editing]; repo.state.records[id] = r; const [y, m] = (0, format_js_1.parts)(r.date); year = y; month = m - 1; persist(); closeEditor(); render(); notify(repo.storageOK ? 'Смена сохранена' : 'Смена сохранена только до закрытия', repo.storageOK ? 'success' : 'warning'); };
+$('deleteShift').onclick = () => { if (editing && confirm('Удалить эту запись?')) {
+    delete repo.state.records[editing];
+    persist();
+    closeEditor();
+    render();
+    notify(repo.storageOK ? 'Запись удалена' : 'Удаление не сохранено на устройстве', repo.storageOK ? 'success' : 'warning');
+} };
+let toastTimer;
+function notify(message, feedback = '') { setText('toast', message); $('toast').dataset.feedback = feedback; $('toast').hidden = false; if (feedback)
+    fluidHaptic(feedback); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2800); }
+(0, themes_js_1.initThemes)({ root, $, tg, storage: { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) }, storageKey: repo.storageKey, fluidMotion, fluidHaptic });
+// Backup handling is transactional: no state replacement before validation and successful storage.
+let cryptoRaw = null, cryptoGeneration = 0, cryptoBusy = false, fileGeneration = 0;
+function clearCrypto() { cryptoGeneration++; cryptoRaw = null; cryptoBusy = false; $('cryptoPassword').value = ''; $('cryptoSubmit').disabled = false; setText('cryptoError', ''); }
+function closeCrypto() { clearCrypto(); if ($('cryptoDialog').open)
+    $('cryptoDialog').close(); syncBackButton(); }
+$('cryptoDialog').addEventListener('close', () => { if (!$('cryptoDialog').open) {
+    clearCrypto();
+    syncBackButton();
+} });
+$('cryptoDialog').addEventListener('cancel', e => { e.preventDefault(); closeCrypto(); });
+$('cryptoClose').onclick = closeCrypto;
+function openCrypto(raw) { if (!(0, crypto_js_1.cryptoAvailable)()) {
+    notify('Расшифрование недоступно. Откройте приложение по HTTPS.', 'warning');
+    return;
+} clearCrypto(); cryptoRaw = raw; setText('cryptoTitle', 'Восстановление копии'); setText('cryptoHint', 'Введите пароль от защищенной копии.'); setText('cryptoSubmit', 'Расшифровать копию'); lockModal(); $('cryptoDialog').showModal(); syncBackButton(); }
+function restoreValidated(next) { if (!discardMonthlyDraft())
+    return false; let expected; try {
+    expected = repo.currentStored();
+}
+catch {
+    notify('Хранилище недоступно. Текущие данные не заменены.', 'warning');
+    return false;
+} if (!confirm('Заменить все текущие записи данными из резервной копии?'))
+    return false; const ok = repo.restoreState(next, expected); render(); notify(ok ? 'Резервная копия восстановлена' : (repo.storageMessage || 'Не удалось сохранить копию. Текущие записи не заменены.'), ok ? 'success' : 'warning'); return ok; }
+$('cryptoForm').onsubmit = async (e) => { e.preventDefault(); if (cryptoBusy || !cryptoRaw)
+    return; const password = $('cryptoPassword').value, raw = cryptoRaw, generation = cryptoGeneration; cryptoBusy = true; $('cryptoSubmit').disabled = true; setText('cryptoError', ''); try {
+    const next = await (0, crypto_js_1.decryptBackup)(raw, password);
+    if (generation !== cryptoGeneration)
+        return;
+    closeCrypto();
+    restoreValidated(next);
+}
+catch (e) {
+    if (generation === cryptoGeneration)
+        setText('cryptoError', e instanceof Error ? e.message : 'Не удалось обработать копию.');
+}
+finally {
+    if (generation === cryptoGeneration) {
+        cryptoBusy = false;
+        $('cryptoSubmit').disabled = false;
+        $('cryptoPassword').value = '';
+    }
+} };
+$('rawBackup').onclick = () => { if (repo.lastStored !== null && confirm('Исходные данные не зашифрованы. Сохранить файл для восстановления?'))
+    (0, download_js_1.download)('salary-original-' + todayKey + '.json', repo.lastStored, 'application/json'); };
+$('backup').onclick = () => { try {
+    const text = JSON.stringify((0, validation_js_1.validate)(repo.state));
+    if (new TextEncoder().encode(text).length > validation_js_1.MAX_BACKUP_BYTES)
+        throw Error('Копия слишком большая');
+    if (confirm('Обычная копия не зашифрована. Сохранить JSON без пароля?'))
+        (0, download_js_1.download)('salary-backup-' + todayKey + '.json', text, 'application/json');
+}
+catch (e) {
+    notify(e.message, 'warning');
+} };
+$('restore').onclick = () => $('file').click();
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f)
+    return; const generation = ++fileGeneration; $('file').value = ''; try {
+    if (f.size > validation_js_1.MAX_ENCRYPTED_BYTES)
+        throw Error('Файл слишком большой (до 7 МБ)');
+    const result = (0, crypto_js_1.readBackupEnvelope)(await f.text());
+    if (generation !== fileGeneration)
+        return;
+    if (result.encrypted)
+        openCrypto(result.raw);
+    else
+        restoreValidated(result.state);
+}
+catch (e) {
+    if (generation === fileGeneration)
+        notify(e instanceof SyntaxError ? 'Неверный формат JSON' : e.message || 'Не удалось прочитать резервную копию', 'warning');
+} };
+$('exportCsv').onclick = () => { const records = monthRecords(), p = currentPercent(), s = (0, payroll_js_1.calculate)(records, p, manualFor()); const money = c => (c / 100).toFixed(2).replace('.', ','); const rows = [['Дата', 'Интервал', 'Тип дня', 'Часы', 'Ставка, руб/ч', 'Оклад, руб', 'Отзывы (запись смены)', 'Шоперы (запись смены)', 'Чайные (запись смены)', 'Моти (запись смены)', 'Учтенная доп. премия смены, руб'], ...records.map(r => { const i = (0, payroll_js_1.dayInfo)(r.date, r.type); return [r.date, r.start !== undefined ? clockText(r.start) + '-' + clockText(r.end) : '', i.label, r.type === 'night' ? '' : String((0, payroll_js_1.durationHours)(r)).replace('.', ','), r.type === 'night' ? '' : i.rate, money((0, payroll_js_1.shiftPay)(r)), ...payroll_js_1.ITEMS.map(x => r[x.key]), money(effectiveShiftExtra(r))]; }), [], ['Вид премии', 'Способ учета', 'Количество', 'Сумма, руб'], ...payroll_js_1.ITEMS.map(x => [x.label, isManual(manualFor(), x.key) ? 'За месяц' : 'По сменам', s.counts[x.key], money(s.counts[x.key] * x.rate * 100)]), [], ['Оклад', money(s.base)], ['Ночные смены', s.nights], ['В том числе оплата ночных смен', money(s.nightPay)], ['База для процентной премии', money(s.percentBase)], ['Процент премии', p + '%'], ['Процентная премия', money(s.percentBonus)], ['Доп. премия', money(s.extra)], ['Первая выплата', money(s.first)], ['Вторая выплата', money(s.pay2)], ['Всего', money(s.total)]]; (0, download_js_1.download)('salary-' + mk() + '.csv', '\uFEFF' + rows.map(r => r.join(';')).join('\r\n'), 'text/csv;charset=utf-8'); };
+let pendingSchedule = null;
+function invalidateImport() { pendingSchedule = null; $('importResult').hidden = true; $('importFooter').hidden = true; setText('importError', ''); }
+function closeImport() { if ($('importDialog').open)
+    $('importDialog').close(); syncBackButton(); }
+function openImport() { if (!discardMonthlyDraft())
+    return; $('importYear').value = year; invalidateImport(); lockModal(); $('importDialog').showModal(); $('importDialog').querySelector('.sheet-body').scrollTop = 0; syncBackButton(); }
+document.querySelectorAll('[data-import]').forEach(b => b.onclick = openImport);
+$('importClose').onclick = closeImport;
+$('importText').oninput = invalidateImport;
+$('importYear').oninput = invalidateImport;
+$('importDialog').addEventListener('close', syncBackButton);
+$('importParse').onclick = () => { invalidateImport(); try {
+    const y = Number($('importYear').value);
+    if (!Number.isInteger(y) || y < 1900 || y > 2199)
+        throw Error('Укажите год.');
+    const p = (0, schedule_js_1.parseSchedule)($('importText').value, y, month + 1);
+    const sample = { ...repo.state.records };
+    const change = (0, schedule_js_1.mergeSchedule)(sample, p.rows);
+    const r = change.ids.map(id => sample[id]);
+    const c = (0, payroll_js_1.calculate)(r, 0);
+    setText('importSummary', `${p.name ? p.name + ' · ' : ''}${p.month} · ${r.length} смен · ${(0, format_js_1.num)(r.reduce((a, x) => a + (0, payroll_js_1.durationHours)(x), 0))} ч · оклад ${(0, format_js_1.rub)(c.base)}. Новых: ${change.added}, обновлений: ${change.updated}, без изменений: ${change.unchanged}.`);
+    $('importList').replaceChildren(...r.map(x => line(x.date.split('-').reverse().join('.') + ' · ' + (x.type === 'night' ? 'Ночная смена' : Number.isInteger(x.minutes) ? (0, payroll_js_1.durationText)(x) + ' (ч:мин)' : (0, format_js_1.num)(x.hours) + ' ч'), (0, format_js_1.rub)((0, payroll_js_1.shiftPay)(x)))));
+    pendingSchedule = p;
+    $('importResult').hidden = false;
+    $('importFooter').hidden = false;
+}
+catch (e) {
+    setText('importError', e.message);
+} };
+$('importSave').onclick = () => { if (!pendingSchedule)
+    return; const p = pendingSchedule; try {
+    (0, schedule_js_1.mergeSchedule)(repo.state.records, p.rows);
+}
+catch (e) {
+    setText('importError', e.message);
+    return;
+} const [y, m] = p.month.split('-').map(Number); year = y; month = m - 1; persist(); $('importText').value = ''; invalidateImport(); closeImport(); render(); switchTab('shifts'); notify(repo.storageOK ? 'График сохранен' : 'График сохранен только до закрытия', repo.storageOK ? 'success' : 'warning'); };
+render();
+syncBackButton();
+markReady();
+
+},
+"shared/format.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.pad = exports.monthShort = exports.monthNames = void 0;
+exports.rub = rub;
+exports.num = num;
+exports.dateKey = dateKey;
+exports.parts = parts;
+exports.validDate = validDate;
+const fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+function rub(c) { return fmt.format(c / 100).replace(/[\u00a0\u202f]/g, ' ') + ' ₽'; }
+function num(n) { return fmt.format(n).replace(/[\u00a0\u202f]/g, ' '); }
+const monthNames = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+exports.monthNames = monthNames;
+const monthShort = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+exports.monthShort = monthShort;
+const pad = n => String(n).padStart(2, '0');
+exports.pad = pad;
+function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+function parts(key) { return key.split('-').map(Number); }
+function validDate(key) { if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(key))
+    return false; const [y, m, d] = parts(key); return y >= 1900 && y <= 2199 && m >= 1 && m <= 12 && d >= 1 && d <= new Date(y, m, 0).getDate(); }
+
+},
+"domain/payroll.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NIGHT_PAY = exports.TYPES = exports.ITEMS = void 0;
+exports.dayInfo = dayInfo;
+exports.durationHours = durationHours;
+exports.durationText = durationText;
+exports.pricedHours = pricedHours;
+exports.shiftPay = shiftPay;
+exports.shiftPremiumBase = shiftPremiumBase;
+exports.cleanRecord = cleanRecord;
+exports.recordsForDate = recordsForDate;
+exports.newRecordKey = newRecordKey;
+exports.calculate = calculate;
+const format_js_1 = require("../shared/format.js");
+const ITEMS = [{ key: 'reviews', label: 'Отзывы', rate: 100 }, { key: 'shoppers', label: 'Шоперы', rate: 18 }, { key: 'tea', label: 'Продажи чайных', rate: 99 }, { key: 'mochi', label: 'Моти', rate: 27 }];
+exports.ITEMS = ITEMS;
+const TYPES = ['auto', 'weekday', 'weekend', 'holiday', 'holidayWeekday', 'holidayWeekend', 'night'];
+exports.TYPES = TYPES;
+const NIGHT_PAY = 250000; // kopecks per shift
+exports.NIGHT_PAY = NIGHT_PAY;
+function dayInfo(key, type = 'auto') {
+    if (type === 'night')
+        return { category: 'night', rate: 0, premiumRate: 0, label: 'Ночная смена' };
+    const [y, m, d] = (0, format_js_1.parts)(key);
+    const weekday = new Date(y, m - 1, d).getDay();
+    const weekend = weekday === 0 || weekday === 6;
+    const holiday = (m === 1 && d <= 8) || (m === 2 && d === 23) || (m === 3 && d === 8) || (m === 5 && (d === 1 || d === 9)) || (m === 6 && d === 12) || (m === 11 && d === 4);
+    const t = type === 'auto' ? (holiday ? 'holiday' : weekend ? 'weekend' : 'weekday') : type;
+    if (t.startsWith('holiday')) {
+        const base = t === 'holidayWeekday' ? 290 : t === 'holidayWeekend' ? 310 : weekend ? 310 : 290;
+        return { category: 'holiday', rate: base * 2, premiumRate: base, label: 'Праздник' };
+    }
+    return t === 'weekend' ? { category: 'weekend', rate: 310, premiumRate: 310, label: 'Выходной' } : { category: 'weekday', rate: 290, premiumRate: 290, label: 'Будний день' };
+}
+function durationHours(r) { return Number.isInteger(r.minutes) ? r.minutes / 60 : r.hours; }
+function durationText(r) { return Number.isInteger(r.minutes) ? `${Math.floor(r.minutes / 60)}:${(0, format_js_1.pad)(r.minutes % 60)}` : (0, format_js_1.num)(r.hours); }
+function pricedHours(r, rate) { return Number.isInteger(r.minutes) ? Math.round(r.minutes * rate * 100 / 60) : Math.round(Math.round(r.hours * 100) * rate); }
+function shiftPay(r) { return r.type === 'night' ? NIGHT_PAY : pricedHours(r, dayInfo(r.date, r.type).rate); }
+function shiftPremiumBase(r) { return r.type === 'night' ? 0 : pricedHours(r, dayInfo(r.date, r.type).premiumRate); }
+function cleanRecord(r) { if (!r || !(0, format_js_1.validDate)(r.date) || !TYPES.includes(r.type) || typeof r.hours !== 'number' || !Number.isFinite(r.hours) || r.hours < 0 || r.hours > 24 || Math.abs(r.hours * 100 - Math.round(r.hours * 100)) > 1e-6)
+    throw Error('Некорректная запись'); const x = { date: r.date, type: r.type, hours: r.hours }; for (const item of ITEMS) {
+    const v = r[item.key];
+    if (!Number.isInteger(v) || v < 0 || v > 9999)
+        throw Error('Некорректное количество');
+    x[item.key] = r.type === 'night' ? 0 : v;
+} if (r.type === 'night')
+    x.hours = 0;
+else if (r.minutes !== undefined) {
+    if (!Number.isInteger(r.minutes) || r.minutes < 0 || r.minutes > 1440 || Math.round(r.minutes / 60 * 100) / 100 !== r.hours)
+        throw Error('Некорректная длительность');
+    x.minutes = r.minutes;
+} if (r.type !== 'night' && r.start !== undefined) {
+    if (!Number.isInteger(r.start) || !Number.isInteger(r.end) || r.start < 0 || r.end > 1440 || r.end <= r.start || x.minutes !== r.end - r.start)
+        throw Error('Некорректный интервал');
+    x.start = r.start;
+    x.end = r.end;
+}
+else if (r.type !== 'night' && r.end !== undefined)
+    throw Error('Некорректный интервал'); return x; }
+function recordsForDate(records, date) { return Object.entries(records).filter(([, r]) => r.date === date); }
+function newRecordKey(records, date) { const has = k => Object.prototype.hasOwnProperty.call(records, k); if (!has(date))
+    return date; let n = 2; while (has(`${date}#${n}`))
+    n++; return `${date}#${n}`; }
+function calculate(records, percent, manual = {}) {
+    const s = { first: 0, second: 0, base: 0, percentBase: 0, percentBonus: 0, extra: 0, total: 0, pay2: 0, counts: {}, hours: { weekday: 0, weekend: 0, holiday: 0 }, days: 0, nights: 0, nightPay: 0 };
+    const workedDates = new Set();
+    for (const item of ITEMS)
+        s.counts[item.key] = 0;
+    for (const r of records) {
+        const base = shiftPay(r);
+        s[Number(r.date.slice(-2)) <= 15 ? 'first' : 'second'] += base;
+        if (r.type === 'night') {
+            s.nights++;
+            s.nightPay += base;
+            workedDates.add(r.date);
+            continue;
+        }
+        const info = dayInfo(r.date, r.type);
+        s.percentBase += shiftPremiumBase(r);
+        s.hours[info.category] += durationHours(r);
+        if (r.hours > 0)
+            workedDates.add(r.date);
+        for (const item of ITEMS)
+            s.counts[item.key] += r[item.key];
+    }
+    s.days = workedDates.size;
+    s.shiftCounts = { ...s.counts };
+    for (const item of ITEMS) {
+        if (Object.prototype.hasOwnProperty.call(manual, item.key))
+            s.counts[item.key] = manual[item.key];
+        s.extra += s.counts[item.key] * item.rate * 100;
+    }
+    s.base = s.first + s.second;
+    s.percentBonus = Math.round(s.percentBase * percent / 100);
+    s.pay2 = s.second + s.percentBonus + s.extra;
+    s.total = s.first + s.pay2;
+    return s;
+}
+
+},
+"domain/validation.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MAX_RECORDS = exports.MAX_ENCRYPTED_BYTES = exports.MAX_BACKUP_BYTES = void 0;
+exports.validate = validate;
+exports.assertNoOverlap = assertNoOverlap;
+exports.parseBackup = parseBackup;
+const payroll_js_1 = require("./payroll.js");
+const MAX_BACKUP_BYTES = 5000000;
+exports.MAX_BACKUP_BYTES = MAX_BACKUP_BYTES;
+const MAX_ENCRYPTED_BYTES = 7000000;
+exports.MAX_ENCRYPTED_BYTES = MAX_ENCRYPTED_BYTES;
+const MAX_RECORDS = 30000;
+exports.MAX_RECORDS = MAX_RECORDS;
+const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v) && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+const monthKey = k => /^(?:19|20|21)\d{2}-(0[1-9]|1[0-2])$/.test(k);
+function assertNoOverlap(records) {
+    const intervals = Object.values(records).filter(r => r.type !== 'night' && Number.isInteger(r.start)).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start || a.end - b.end);
+    let prev = null;
+    for (const r of intervals) {
+        if (prev && r.date === prev.date && r.start < prev.end)
+            throw Error('Пересечение смен: ' + r.date + '. Исправьте резервную копию.');
+        prev = r;
+    }
+}
+function validate(raw) {
+    if (!isObject(raw) || ![1, 2].includes(raw.version) || !isObject(raw.records) || !isObject(raw.bonuses))
+        throw Error('Неверный формат копии');
+    const entries = Object.entries(raw.records);
+    if (entries.length > MAX_RECORDS)
+        throw Error('Слишком много записей');
+    const records = {}, bonuses = {};
+    for (const [k, v] of entries) {
+        if (!isObject(v))
+            throw Error('Некорректная запись');
+        const r = (0, payroll_js_1.cleanRecord)(v);
+        if (k !== r.date && (raw.version !== 2 || !k.startsWith(r.date + '#') || !/^#(?:[2-9]|[1-9]\d{1,8})$/.test(k.slice(r.date.length))))
+            throw Error('Неверный идентификатор смены');
+        records[k] = r;
+    }
+    assertNoOverlap(records);
+    for (const [k, v] of Object.entries(raw.bonuses)) {
+        if (!monthKey(k) || !Number.isInteger(v) || v < 10 || v > 30)
+            throw Error('Неверный процент');
+        bonuses[k] = v;
+    }
+    const monthlyExtras = {};
+    if (raw.monthlyExtras !== undefined) {
+        if (!isObject(raw.monthlyExtras))
+            throw Error('Неверные месячные премии');
+        for (const [k, v] of Object.entries(raw.monthlyExtras)) {
+            if (!monthKey(k) || !isObject(v))
+                throw Error('Неверные месячные премии');
+            const clean = {};
+            for (const item of payroll_js_1.ITEMS) {
+                if (Object.prototype.hasOwnProperty.call(v, item.key)) {
+                    const count = v[item.key];
+                    if (!Number.isInteger(count) || count < 0 || count > 999999)
+                        throw Error('Неверное количество за месяц');
+                    clean[item.key] = count;
+                }
+            }
+            if (Object.keys(clean).length)
+                monthlyExtras[k] = clean;
+        }
+    }
+    const sums = {};
+    for (const r of Object.values(records)) {
+        if (r.type === 'night')
+            continue;
+        const k = r.date.slice(0, 7);
+        if (!sums[k])
+            sums[k] = {};
+        for (const i of payroll_js_1.ITEMS)
+            sums[k][i.key] = (sums[k][i.key] || 0) + r[i.key];
+    }
+    const confirmations = {};
+    if (isObject(raw.confirmations)) {
+        for (const [k, v] of Object.entries(raw.confirmations)) {
+            if (!monthKey(k) || !isObject(v))
+                continue;
+            const c = {};
+            for (const item of payroll_js_1.ITEMS) {
+                const x = v[item.key];
+                if (isObject(x) && Number.isInteger(x.shift) && Number.isInteger(x.count) && x.count >= 0 && x.count < x.shift && monthlyExtras[k]?.[item.key] === x.count && sums[k]?.[item.key] === x.shift)
+                    c[item.key] = { shift: x.shift, count: x.count };
+            }
+            if (Object.keys(c).length)
+                confirmations[k] = c;
+        }
+    }
+    return { version: 2, records, bonuses, monthlyExtras, confirmations, importCursor: Number.isSafeInteger(raw.importCursor) && raw.importCursor >= 0 ? raw.importCursor : 0 };
+}
+function parseBackup(text) { if (typeof text !== 'string' || text.length > MAX_BACKUP_BYTES || new TextEncoder().encode(text).length > MAX_BACKUP_BYTES)
+    throw Error('Копия слишком большая (до 5 МБ)'); return validate(JSON.parse(text)); }
+
+},
+"infrastructure/crypto.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.encryptBackup = encryptBackup;
+exports.decryptBackup = decryptBackup;
+exports.readBackupEnvelope = readBackupEnvelope;
+exports.cryptoAvailable = cryptoAvailable;
+const validation_js_1 = require("../domain/validation.js");
+const FORMAT = 'futurione-encrypted-backup', VERSION = 1, ITERATIONS = 600000;
+const encoder = new TextEncoder();
+const aad = encoder.encode(FORMAT + ':' + VERSION + ':PBKDF2-SHA256:' + ITERATIONS + ':AES-256-GCM');
+function cryptoAvailable() { return !!globalThis.crypto?.subtle && typeof globalThis.crypto.getRandomValues === 'function'; }
+function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 8192)
+    s += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(s); }
+function unb64(s, max) { if (typeof s !== 'string' || s.length > Math.ceil(max / 3) * 4 || s.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s))
+    throw Error('Неверный формат защищенной копии'); const a = Uint8Array.from(atob(s), c => c.charCodeAt(0)); if (a.length > max || b64(a) !== s)
+    throw Error('Неверный формат защищенной копии'); return a; }
+async function keyFor(password, salt, usage) { if (!cryptoAvailable())
+    throw Error('Шифрование недоступно в этом браузере. Откройте приложение по HTTPS.'); if (typeof password !== 'string' || !password.length || password.length > 256)
+    throw Error('Неверная длина пароля'); const material = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' }, material, { name: 'AES-GCM', length: 256 }, false, [usage]); }
+async function encryptBackup(state, password) { if (typeof password !== 'string' || password.length < 12)
+    throw Error('Пароль должен содержать не менее 12 символов'); const data = encoder.encode(JSON.stringify((0, validation_js_1.validate)(state))); if (data.length > validation_js_1.MAX_BACKUP_BYTES)
+    throw Error('Копия слишком большая'); if (!cryptoAvailable())
+    throw Error('Шифрование недоступно в этом браузере. Откройте приложение по HTTPS.'); const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const key = await keyFor(password, salt, 'encrypt'); const ciphertext = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, data)); return JSON.stringify({ format: FORMAT, version: VERSION, kdf: 'PBKDF2-SHA256', iterations: ITERATIONS, cipher: 'AES-256-GCM', salt: b64(salt), iv: b64(iv), data: b64(ciphertext) }); }
+function isEncrypted(raw) { return raw?.format === FORMAT; }
+async function decryptBackup(raw, password) { if (!isEncrypted(raw) || raw.version !== VERSION || raw.kdf !== 'PBKDF2-SHA256' || raw.iterations !== ITERATIONS || raw.cipher !== 'AES-256-GCM')
+    throw Error('Неподдерживаемый формат защищенной копии'); const salt = unb64(raw.salt, 16), iv = unb64(raw.iv, 12), data = unb64(raw.data, validation_js_1.MAX_BACKUP_BYTES + 16); if (salt.length !== 16 || iv.length !== 12 || data.length < 16)
+    throw Error('Поврежденная защищенная копия'); const key = await keyFor(password, salt, 'decrypt'); let plain; try {
+    plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, data);
+}
+catch {
+    throw Error('Неверный пароль или копия повреждена');
+} return (0, validation_js_1.parseBackup)(new TextDecoder('utf-8', { fatal: true }).decode(plain)); }
+function readBackupEnvelope(text) { if (typeof text !== 'string' || text.length > validation_js_1.MAX_ENCRYPTED_BYTES || encoder.encode(text).length > validation_js_1.MAX_ENCRYPTED_BYTES)
+    throw Error('Файл слишком большой (до 7 МБ)'); const raw = JSON.parse(text); return isEncrypted(raw) ? { encrypted: true, raw } : { encrypted: false, state: (0, validation_js_1.parseBackup)(text) }; }
+
+},
+"features/schedule.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseSchedule = parseSchedule;
+exports.overlapping = overlapping;
+exports.mergeSchedule = mergeSchedule;
+const payroll_js_1 = require("../domain/payroll.js");
+function parseSchedule(text, defaultYear, defaultMonth) {
+    const months = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+    const monthForms = [['январь', 'января', 'январе'], ['февраль', 'февраля', 'феврале'], ['март', 'марта', 'марте'], ['апрель', 'апреля', 'апреле'], ['май', 'мая', 'мае'], ['июнь', 'июня', 'июне'], ['июль', 'июля', 'июле'], ['август', 'августа', 'августе'], ['сентябрь', 'сентября', 'сентябре'], ['октябрь', 'октября', 'октябре'], ['ноябрь', 'ноября', 'ноябре'], ['декабрь', 'декабря', 'декабре']];
+    const rows = [], errors = [], seen = new Set();
+    let headerMonth = null, headerYear = null, name = '', started = false;
+    if (String(text).length > 30000)
+        throw Error('График слишком большой: не более 30 000 символов.');
+    const lines = String(text).split(/\r\n|\n|\r/);
+    if (lines.length > 100)
+        throw Error('Не более 100 строк.');
+    const time = (h, m) => Number(h) * 60 + Number(m || 0);
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line)
+            continue;
+        const nightMatch = line.match(/^(\d{1,2})(?:\.(\d{1,2})(?:\.(\d{4}))?)?\s+(?:ночь|ночная(?:\s+смена)?)$/iu);
+        const match = nightMatch || line.match(/^(\d{1,2})(?:\.(\d{1,2})(?:\.(\d{4}))?)?\s+(\d{1,2})(?::(\d{2}))?\s*[-–—−]\s*(\d{1,2})(?::(\d{2}))?$/u);
+        if (!match) {
+            if (!started && !/^\d/.test(line)) {
+                const lower = line.toLowerCase();
+                const words = lower.match(/[а-яё]+/gu) || [];
+                const mi = words.findIndex(w => monthForms.some(forms => forms.includes(w)));
+                const isHeader = /^(?:график|расписание)(?:$|[\s:])/iu.test(line) || mi >= 0;
+                if (isHeader) {
+                    if (mi >= 0) {
+                        const hm = monthForms.findIndex(forms => forms.includes(words[mi])) + 1;
+                        if (headerMonth && headerMonth !== hm) {
+                            errors.push('Противоречивые месяцы в заголовке');
+                            continue;
+                        }
+                        headerMonth = hm;
+                    }
+                    const y = line.match(/\b((?:19|20|21)\d{2})\b/);
+                    if (y) {
+                        if (headerYear && headerYear !== Number(y[1])) {
+                            errors.push('Противоречивые годы в заголовке');
+                            continue;
+                        }
+                        headerYear = Number(y[1]);
+                    }
+                    const rest = line.replace(/^(график|расписание)[\s:]*/iu, '').replace(/\b(?:19|20|21)\d{2}\b/g, '').replace(/[:]/g, '').trim();
+                    if (mi >= 0) {
+                        const n = rest.split(/\s+/).filter(w => w.toLowerCase() !== words[mi]).join(' ');
+                        if (n)
+                            name = n;
+                    }
+                    continue;
+                }
+                if (!name && /^[\p{L}][\p{L}\s.'’-]{1,100}$/u.test(line)) {
+                    name = line;
+                    continue;
+                }
+            }
+            errors.push(`Строка ${i + 1}: не распознана «${line}»`);
+            continue;
+        }
+        started = true;
+        const [, dd, mm, yyyy, sh, sm, eh, em] = match;
+        const m = Number(mm || headerMonth || defaultMonth), y = Number(yyyy || headerYear || defaultYear), d = Number(dd);
+        if ((headerMonth && m !== headerMonth) || (headerYear && y !== headerYear)) {
+            errors.push(`Строка ${i + 1}: дата не соответствует заголовку (${headerMonth ? months[headerMonth - 1] : 'месяц не указан'}${headerYear ? ' ' + headerYear : ''}). Проверьте месяц и год в тексте.`);
+            continue;
+        }
+        if (y < 1900 || y > 2199 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate() || !Number.isInteger(y) || !Number.isInteger(m)) {
+            errors.push(`Строка ${i + 1}: неверная дата`);
+            continue;
+        }
+        const start = time(sh, sm), end = time(eh, em);
+        if (!nightMatch && (Number(sh) > 23 || Number(eh) > 24 || Number(sm || 0) > 59 || Number(em || 0) > 59 || (Number(eh) === 24 && Number(em || 0) !== 0) || end <= start)) {
+            errors.push(`Строка ${i + 1}: неверное время. Ночную смену укажите как «${dd}${mm ? '.' + mm : ''} ночь»`);
+            continue;
+        }
+        const date = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const signature = date + '|' + (nightMatch ? 'night' : start + '-' + end);
+        if (seen.has(signature)) {
+            errors.push(`Строка ${i + 1}: повтор одной и той же смены`);
+            continue;
+        }
+        seen.add(signature);
+        rows.push(nightMatch ? { date, hours: 0, type: 'night' } : { date, hours: Math.round((end - start) / 60 * 100) / 100, minutes: end - start, start, end });
+    }
+    if (!rows.length && !errors.length)
+        errors.push('Не найдено ни одной смены.');
+    if (new Set(rows.map(r => r.date.slice(0, 7))).size > 1)
+        errors.push('Отправьте график одного месяца за раз.');
+    for (let i = 0; i < rows.length; i++)
+        for (let j = 0; j < i; j++)
+            if (overlapping(rows[i], rows[j]))
+                errors.push('Смены пересекаются на ' + rows[i].date.split('-').reverse().join('.'));
+    if (errors.length)
+        throw Error(errors.join('\n'));
+    rows.sort((a, b) => a.date.localeCompare(b.date));
+    return { name, month: rows[0].date.slice(0, 7), rows };
+}
+function overlapping(a, b) { return a.date === b.date && a.type !== 'night' && b.type !== 'night' && Number.isInteger(a.start) && Number.isInteger(b.start) && a.start < b.end && b.start < a.end; }
+function mergeSchedule(records, rows) {
+    for (let i = 0; i < rows.length; i++)
+        for (let j = 0; j < i; j++)
+            if (overlapping(rows[i], rows[j]) || (rows[i].date === rows[j].date && rows[i].type === 'night' && rows[j].type === 'night'))
+                throw Error('Повтор или пересечение смен на ' + rows[i].date.split('-').reverse().join('.') + '. Исправьте график. Импорт ничего не изменил.');
+    // Work on a copy: an ambiguous match must not partially change existing data.
+    const work = { ...records }, ids = new Array(rows.length), used = new Set();
+    let added = 0, updated = 0, unchanged = 0;
+    const groups = new Map();
+    rows.forEach((r, i) => { const k = r.date + '|' + (r.type === 'night' ? 'night' : 'day'); if (!groups.has(k))
+        groups.set(k, []); groups.get(k).push(i); });
+    for (const indexes of groups.values()) {
+        const first = rows[indexes[0]], night = first.type === 'night';
+        const old = (0, payroll_js_1.recordsForDate)(records, first.date).filter(([, r]) => (r.type === 'night') === night);
+        const ambiguous = () => { throw Error('На ' + first.date.split('-').reverse().join('.') + ' есть смены, которые нельзя однозначно сопоставить с новым графиком. Укажите все смены за эту дату с прежними интервалами либо измените существующие записи вручную. Импорт ничего не изменил.'); };
+        const assign = (i, id) => { ids[i] = id; used.add(id); };
+        // Match exact time intervals before using any fallback.
+        for (const i of indexes) {
+            const r = rows[i];
+            const matches = old.filter(([id, v]) => !used.has(id) && (night || r.start !== undefined && v.start === r.start && v.end === r.end));
+            if (matches.length > 1)
+                ambiguous();
+            if (matches.length === 1)
+                assign(i, matches[0][0]);
+        }
+        const pending = () => indexes.filter(i => !ids[i]);
+        const available = () => old.filter(([id]) => !used.has(id));
+        if (!night) {
+            // Legacy/manual records have no time interval. Match unique durations only.
+            for (const i of pending()) {
+                const r = rows[i];
+                const matches = available().filter(([, v]) => v.start === undefined && Math.abs((0, payroll_js_1.durationHours)(v) - (0, payroll_js_1.durationHours)(r)) < 0.000001);
+                const competitors = pending().filter(j => Math.abs((0, payroll_js_1.durationHours)(rows[j]) - (0, payroll_js_1.durationHours)(r)) < 0.000001);
+                if (matches.length === 1 && competitors.length === 1)
+                    assign(i, matches[0][0]);
+            }
+            if (pending().length && available().length)
+                ambiguous();
+        }
+        for (const i of indexes) {
+            const r = rows[i], id = ids[i] || (0, payroll_js_1.newRecordKey)(work, r.date), prev = work[id];
+            const next = { ...(prev || { reviews: 0, shoppers: 0, tea: 0, mochi: 0 }), date: r.date, type: prev?.type || (night ? 'night' : 'auto'), hours: night ? 0 : r.hours };
+            delete next.minutes;
+            delete next.start;
+            delete next.end;
+            if (r.minutes !== undefined)
+                next.minutes = r.minutes;
+            if (r.start !== undefined) {
+                next.start = r.start;
+                next.end = r.end;
+            }
+            const clean = (0, payroll_js_1.cleanRecord)(next);
+            if (!prev)
+                added++;
+            else if (JSON.stringify(prev) === JSON.stringify(clean))
+                unchanged++;
+            else
+                updated++;
+            work[id] = clean;
+            ids[i] = id;
+        }
+    }
+    // Check only changed/new interval records against retained shifts.
+    for (const id of ids) {
+        const r = work[id], old = records[id];
+        if (old && old.start === r.start && old.end === r.end)
+            continue;
+        for (const [other, v] of (0, payroll_js_1.recordsForDate)(work, r.date))
+            if (other !== id && overlapping(r, v))
+                throw Error('Смены пересекаются на ' + r.date.split('-').reverse().join('.') + '. Импорт ничего не изменил.');
+    }
+    Object.assign(records, work);
+    return { added, updated, unchanged, ids };
+}
+
+},
+"infrastructure/storage.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createStorage = createStorage;
+exports.makeStorageKey = makeStorageKey;
+const validation_js_1 = require("../domain/validation.js");
+const payroll_js_1 = require("../domain/payroll.js");
+function makeStorageKey(userId) { const id = typeof userId === 'number' && Number.isSafeInteger(userId) && userId > 0 ? String(userId) : typeof userId === 'string' && /^[1-9]\d{0,15}$/.test(userId) && Number.isSafeInteger(Number(userId)) ? userId : 'local'; return 'salary-mini-v1-' + id; }
+function createStorage(storage, userId) {
+    let storageOK = true, storageBlocked = false, lastStored = null, storageMessage = '';
+    const storageKey = makeStorageKey(userId);
+    let state = { version: 2, records: {}, bonuses: {}, monthlyExtras: {}, confirmations: {}, importCursor: 0 };
+    try {
+        lastStored = storage.getItem(storageKey);
+        if (lastStored)
+            state = (0, validation_js_1.parseBackup)(lastStored);
+    }
+    catch (e) {
+        storageOK = false;
+        storageBlocked = true;
+        storageMessage = 'Не удалось прочитать сохраненные данные. Исходная запись защищена от перезаписи. Сделайте копию исходных данных или восстановите резервную копию.';
+    }
+    function invalidateStaleConfirmations() { const sums = {}; for (const r of Object.values(state.records)) {
+        if (r.type === 'night')
+            continue;
+        const k = r.date.slice(0, 7);
+        if (!sums[k])
+            sums[k] = {};
+        for (const i of payroll_js_1.ITEMS)
+            sums[k][i.key] = (sums[k][i.key] || 0) + r[i.key];
+    } for (const [k, entries] of Object.entries(state.confirmations)) {
+        for (const i of payroll_js_1.ITEMS) {
+            const c = entries[i.key];
+            if (c && ((sums[k]?.[i.key] || 0) !== c.shift || state.monthlyExtras[k]?.[i.key] !== c.count))
+                delete entries[i.key];
+        }
+        if (!Object.keys(entries).length)
+            delete state.confirmations[k];
+    } }
+    function persist({ restore = false } = {}) { invalidateStaleConfirmations(); try {
+        if (restore) {
+            lastStored = storage.getItem(storageKey);
+            storageBlocked = false;
+        }
+        if (storageBlocked)
+            throw Error('blocked');
+        if (storage.getItem(storageKey) !== lastStored) {
+            storageBlocked = true;
+            storageMessage = 'Данные изменились в другом окне. Чтобы не перезаписать их, сохранение остановлено. Сделайте резервную копию текущих данных и откройте приложение заново.';
+            throw Error('conflict');
+        }
+        const next = JSON.stringify(state);
+        if (Object.keys(state.records).length > validation_js_1.MAX_RECORDS || new TextEncoder().encode(next).length > validation_js_1.MAX_BACKUP_BYTES) {
+            storageMessage = 'Данные превышают допустимый размер. Сохраните резервную копию и освободите место.';
+            throw Error('size');
+        }
+        storage.setItem(storageKey, next);
+        lastStored = next;
+        storageOK = true;
+        storageMessage = '';
+    }
+    catch (e) {
+        storageOK = false;
+    } return storageOK; }
+    function restoreState(next, expected) { const previous = state; try {
+        const current = storage.getItem(storageKey);
+        if (current !== expected) {
+            storageOK = false;
+            storageBlocked = true;
+            storageMessage = 'Данные изменились во время восстановления. Повторите операцию.';
+            return false;
+        }
+        const serialized = JSON.stringify(next);
+        const clean = (0, validation_js_1.parseBackup)(serialized);
+        const normalized = JSON.stringify(clean);
+        storage.setItem(storageKey, normalized);
+        state = clean;
+        lastStored = normalized;
+        storageBlocked = false;
+        storageOK = true;
+        storageMessage = '';
+        return true;
+    }
+    catch (e) {
+        state = previous;
+        storageOK = false;
+        storageMessage = 'Не удалось сохранить резервную копию. Текущие записи не заменены.';
+        return false;
+    } }
+    function currentStored() { return storage.getItem(storageKey); }
+    return { storageKey, restoreState, currentStored, get state() { return state; }, set state(v) { state = v; }, get storageOK() { return storageOK; }, get storageBlocked() { return storageBlocked; }, get storageMessage() { return storageMessage; }, get lastStored() { return lastStored; }, persist };
+}
+
+},
+"infrastructure/telegram.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createTelegramBridge = createTelegramBridge;
+function createTelegramBridge(tg, root) {
+    function applyViewport() {
+        const full = Boolean(tg?.isFullscreen);
+        root.classList.toggle('tg-fullscreen', full);
+        const height = Math.min(window.innerHeight || Infinity, window.visualViewport?.height || Infinity, tg?.viewportHeight || Infinity);
+        if (Number.isFinite(height) && height > 0)
+            root.style.setProperty('--app-height', `${Math.round(height)}px`);
+        const stable = Math.min(window.innerHeight || Infinity, tg?.viewportStableHeight || Infinity);
+        const active = document.activeElement, typing = active?.matches?.('input,textarea,select') && !!active.closest('dialog[open]');
+        const dialogHeight = typing ? Math.min(stable, window.visualViewport?.height || Infinity) : stable;
+        if (Number.isFinite(dialogHeight) && dialogHeight > 0)
+            root.style.setProperty('--dialog-height', `${Math.round(dialogHeight)}px`);
+        const topInset = full ? Math.max((Number(tg?.safeAreaInset?.top) || 0) + (Number(tg?.contentSafeAreaInset?.top) || 0), tg?.platform === 'ios' ? 100 : 80) : Math.max(Number(tg?.safeAreaInset?.top) || 0, Number(tg?.contentSafeAreaInset?.top) || 0);
+        root.classList.toggle('compact-dialog', Number.isFinite(dialogHeight) && dialogHeight - topInset < 480);
+        for (const side of ['top', 'bottom', 'left', 'right']) {
+            const system = Math.max(0, Number(tg?.safeAreaInset?.[side]) || 0);
+            const content = Math.max(0, Number(tg?.contentSafeAreaInset?.[side]) || 0);
+            const inset = full ? system + content : Math.max(system, content);
+            const fallback = full && side === 'top' ? (tg?.platform === 'ios' ? 100 : 80) : 0;
+            root.style.setProperty(`--safe-${side}`, `max(env(safe-area-inset-${side},0px), ${inset}px, ${fallback}px)`);
+        }
+    }
+    applyViewport();
+    window.addEventListener('resize', applyViewport);
+    window.visualViewport?.addEventListener('resize', applyViewport);
+    for (const event of ['viewportChanged', 'fullscreenChanged', 'fullscreenFailed', 'safeAreaChanged', 'contentSafeAreaChanged', 'activated']) {
+        try {
+            tg?.onEvent?.(event, applyViewport);
+        }
+        catch (e) { }
+    }
+    try {
+        tg?.ready();
+        tg?.expand();
+    }
+    catch (e) { }
+    try {
+        if (tg?.isVersionAtLeast?.('7.7'))
+            tg.disableVerticalSwipes();
+    }
+    catch (e) { }
+    try {
+        if (tg?.isVersionAtLeast?.('8.0') && !tg.isFullscreen)
+            tg.requestFullscreen();
+    }
+    catch (e) { }
+    applyViewport();
+    function fluidHaptic(kind = 'selection') { try {
+        const h = tg?.HapticFeedback;
+        if (kind === 'selection')
+            h?.selectionChanged?.();
+        else
+            h?.notificationOccurred?.(kind);
+    }
+    catch (e) { } }
+    return { applyViewport, fluidHaptic };
+}
+
+},
+"infrastructure/download.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.download = download;
+function download(name, content, type) { const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); }
+
+},
+"presentation/motion.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createMotion = createMotion;
+function createMotion($) {
+    let ready = false;
+    const fluidMotion = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fluidEase = 'cubic-bezier(.22,1,.36,1)';
+    const fluidAmounts = new Set(['grand', 'baseTotal', 'bonusTotal', 'pay1', 'pay2', 'percentBaseAmount', 'percentAmount', 'nightTotal', 'dayPreview']);
+    const fluidAnimations = new WeakMap();
+    function fluidAnimate(el, frames, duration = 350) {
+        if (!fluidMotion() || !el?.animate || !el.getClientRects().length)
+            return;
+        try {
+            fluidAnimations.get(el)?.cancel();
+            const a = el.animate(frames, { duration, easing: fluidEase });
+            fluidAnimations.set(el, a);
+            a.onfinish = a.oncancel = () => { if (fluidAnimations.get(el) === a)
+                fluidAnimations.delete(el); };
+        }
+        catch (e) { }
+    }
+    function setText(id, value) {
+        const el = $(id), before = el.textContent;
+        if (id === 'grand') {
+            const text = String(value), match = /^(.*?)\s*₽$/.exec(text);
+            if (match) {
+                const digits = match[1];
+                el.querySelector('.amt-num').textContent = digits;
+                el.querySelector('.amt-cur').textContent = ' ₽';
+                const units = Array.from(digits).reduce((n, c) => n + (/[0-9]/.test(c) ? 0.67 : 0.35), 0) + 0.48;
+                el.style.setProperty('--amount-units', String(Math.max(1, units)));
+            }
+            else {
+                el.querySelector('.amt-num').textContent = text;
+                el.querySelector('.amt-cur').textContent = '';
+            }
+        }
+        else
+            el.textContent = value;
+        if (fluidAmounts.has(id) && before && before !== el.textContent && ready) {
+            fluidAnimate(el, [{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }]);
+        }
+    }
+    return { fluidMotion, fluidAnimate, setText, markReady() { ready = true; } };
+}
+
+},
+"presentation/themes.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initThemes = initThemes;
+function initThemes({ root, $, tg, storage, storageKey, fluidMotion, fluidHaptic }) {
+    let fluidThemeTimer;
+    const themeOrder = ['neon', 'light'];
+    const themeNames = { light: 'Neon Light', neon: 'Neon Dark' };
+    const themeColors = { light: ['#f5f5fa', '#ffffff'], neon: ['#08080c', '#08080c'] };
+    function getTheme() { const fallback = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'neon' : 'light'; try {
+        const saved = storage.getItem(storageKey + '-theme');
+        if (saved === 'dark') {
+            try {
+                storage.setItem(storageKey + '-theme', 'neon');
+            }
+            catch (e) { }
+            return 'neon';
+        }
+        return themeOrder.includes(saved) ? saved : fallback;
+    }
+    catch (e) {
+        return fallback;
+    } }
+    function themeApply(t) { if (!themeOrder.includes(t))
+        t = 'neon'; const [bg, bottom] = themeColors[t]; root.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = bg; const next = themeOrder[(themeOrder.indexOf(t) + 1) % themeOrder.length]; $('theme').setAttribute('aria-label', 'Включить тему ' + themeNames[next]); $('theme').title = $('theme').getAttribute('aria-label'); document.querySelectorAll('[data-select-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.selectTheme === t))); try {
+        tg?.setHeaderColor(bg);
+        tg?.setBackgroundColor(bg);
+        tg?.setBottomBarColor?.(bottom);
+    }
+    catch (e) { } }
+    function setTheme(t) { if (!themeOrder.includes(t) || root.dataset.theme === t)
+        return; try {
+        storage.setItem(storageKey + '-theme', t);
+    }
+    catch (e) { } if (fluidMotion()) {
+        root.classList.add('fluid-theme');
+        clearTimeout(fluidThemeTimer);
+        fluidThemeTimer = setTimeout(() => root.classList.remove('fluid-theme'), 400);
+    } themeApply(t); fluidHaptic(); }
+    themeApply(getTheme());
+    $('theme').onclick = () => setTheme(themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length]);
+    document.querySelectorAll('[data-select-theme]').forEach(b => b.onclick = () => setTheme(b.dataset.selectTheme));
+}
+
+}
+};
+const deps={"shared/format.js":{},"domain/payroll.js":{"../shared/format.js":"shared/format.js"},"domain/validation.js":{"./payroll.js":"domain/payroll.js"},"infrastructure/crypto.js":{"../domain/validation.js":"domain/validation.js"},"features/schedule.js":{"../domain/payroll.js":"domain/payroll.js"},"infrastructure/storage.js":{"../domain/validation.js":"domain/validation.js","../domain/payroll.js":"domain/payroll.js"},"infrastructure/telegram.js":{},"infrastructure/download.js":{},"presentation/motion.js":{},"presentation/themes.js":{},"app.js":{"./shared/format.js":"shared/format.js","./domain/payroll.js":"domain/payroll.js","./domain/validation.js":"domain/validation.js","./infrastructure/crypto.js":"infrastructure/crypto.js","./features/schedule.js":"features/schedule.js","./infrastructure/storage.js":"infrastructure/storage.js","./infrastructure/telegram.js":"infrastructure/telegram.js","./infrastructure/download.js":"infrastructure/download.js","./presentation/motion.js":"presentation/motion.js","./presentation/themes.js":"presentation/themes.js"}};
+const cache=Object.create(null);
+function load(id){if(cache[id])return cache[id].exports;if(!Object.hasOwnProperty.call(modules,id))throw Error("Unknown module "+id);const m={exports:{}};cache[id]=m;modules[id](spec=>{if(!Object.hasOwnProperty.call(deps[id],spec))throw Error("Unknown import "+spec);return load(deps[id][spec]);},m,m.exports);return m.exports;}
+load("app.js");
+})();
+</script>
+</body>
+</html>
