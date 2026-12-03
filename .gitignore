@@ -7,4 +7,5 @@ salary-backup-*.json
 salary-protected-*.json
 salary-original-*.json
 salary-*.csv
+salary-*.pdf
 __pycache__/

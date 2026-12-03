@@ -39,4 +39,22 @@ with sync_playwright() as pw:
     original=p.evaluate("localStorage.getItem('salary-mini-v1-local')");bad=json.loads(original);first=bad['records']['2026-12-03'];bad['records']['2026-12-03#99']=first;upload(json.dumps(bad).encode());expect(p.locator('#toast')).to_contain_text('Пересечение', timeout=15000);assert p.evaluate("localStorage.getItem('salary-mini-v1-local')")==original
     assert not errors,errors
     print('UI: import, CSP inline injection rejection, legacy encrypted restore, wrong password, valid restore, overlapping backup rejection passed')
+    # New bonus uses one source only and is included in the monthly PDF.
+    p.locator('.nav [data-tab="overview"]').click()
+    p.locator('#openMonthly').click()
+    p.locator('#mode-month-foreigners').click()
+    p.locator('#monthly-foreigners').fill('6')
+    p.locator('#monthlyForm button[type=submit]').click()
+    expect(p.locator('#source-foreigners')).to_contain_text('390 ₽')
+    expect(p.locator('#grand')).to_have_text('6 399 ₽')
+    p.locator('.nav [data-tab="settings"]').click()
+    with p.expect_download() as downloaded:
+        p.locator('#exportReport').click()
+    report=downloaded.value
+    assert report.suggested_filename=='salary-2026-12.pdf'
+    data=Path(report.path()).read_bytes()
+    assert data.startswith(b'%PDF-1.4') and data.endswith(b'%%EOF\n')
+    assert len(data)>10000
+    assert not errors,errors
+    print('UI: foreigners bonus and PDF download passed')
     browser.close()
